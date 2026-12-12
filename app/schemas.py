@@ -6,10 +6,29 @@ Severity = Literal["mild", "moderate", "severe"]
 
 
 class PredictRequest(BaseModel):
-    symptoms: list[str] = Field(default_factory=list, max_length=100)
-    description: str = Field(default="", max_length=1000)
+    symptoms: list[str] = Field(default_factory=list, max_length=200)
     duration_days: int | None = Field(default=None, ge=0, le=365)
     severity: Severity | None = None
+
+
+class FormInput(PredictRequest):
+    """The web form: the description is shown on the summary, never used to predict."""
+
+    description: str = Field(default="", max_length=1000)
+
+
+class ExtractRequest(BaseModel):
+    text: str = Field(default="", max_length=1000)
+
+
+class Tag(BaseModel):
+    tag: str
+    label: str
+
+
+class ExtractResponse(BaseModel):
+    detected: list[Tag]
+    negated: list[Tag]
 
 
 class ConditionScore(BaseModel):

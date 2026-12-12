@@ -10,6 +10,7 @@
   </li>
   {% endfor %}
 </ol>
+<p><strong>Symptoms used:</strong> {% for tag in form.symptoms if tag in symptom_labels %}{{ symptom_labels[tag] }}{{ ", " if not loop.last }}{% endfor %}</p>
 {% if form.description %}<p><strong>In your words:</strong> {{ form.description }}</p>{% endif %}
 {% if form.duration_days is not none %}<p><strong>Duration:</strong> {{ form.duration_days }} days</p>{% endif %}
 {% if form.severity %}<p><strong>Severity:</strong> {{ form.severity|title }}</p>{% endif %}

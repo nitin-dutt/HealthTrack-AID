@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -27,6 +29,10 @@ def _text(response):
     return response.text.replace("&#39;", "'")
 
 
+def _checked(response):
+    return re.findall(r'value="(\w+)"[^>]*? checked>', response.text)
+
+
 def test_form_page_loads(client):
     assert client.get("/").status_code == 200
 
@@ -38,7 +44,7 @@ def test_empty_submission_shows_required_message(client):
 
 
 def test_unrecognised_text_shows_required_message(client):
-    response = client.post("/predict", data={"description": "zzzz qqqq"})
+    response = client.post("/extract", data={"description": "zzzz qqqq"})
     assert response.status_code == 422
     assert messages.UNAVAILABLE in response.text
     assert messages.UNRECOGNISED_HINT in _text(response)
@@ -78,3 +84,58 @@ def test_api_empty_symptoms_returns_required_message(client):
     response = client.post("/api/v1/predict", json={"symptoms": []})
     assert response.status_code == 422
     assert response.json()["message"] == messages.NO_SYMPTOMS
+
+
+def test_empty_main_form_shows_required_message(client):
+    response = client.post("/extract", data={})
+    assert response.status_code == 422
+    assert messages.NO_SYMPTOMS in response.text
+
+
+def test_only_negated_text_shows_required_message(client):
+    response = client.post("/extract", data={"description": "no fever"})
+    assert response.status_code == 422
+    assert messages.UNAVAILABLE in response.text
+    assert messages.UNRECOGNISED_HINT in _text(response)
+
+
+def test_text_is_confirmed_before_predicting(client):
+    response = client.post("/extract", data={"description": "loose motions, no fever"})
+    assert response.status_code == 200
+    assert 'action="/predict"' in response.text
+    assert "model confidence" not in response.text
+    assert _checked(response) == ["diarrhoea"]
+    assert "you do not have it: Fever" in response.text
+
+
+def test_picked_symptoms_are_kept_alongside_detected_ones(client):
+    response = client.post("/extract", data={"symptoms": "cough", "description": "I have a headache"})
+    assert _checked(response) == ["headache", "cough"]
+
+
+def test_picker_only_submission_skips_confirmation(client):
+    response = client.post("/extract", data={"symptoms": "fever"})
+    assert "model confidence" in response.text
+
+
+def test_prediction_uses_only_confirmed_symptoms(client):
+    data = {"symptoms": "cough", "description": "chest pain and fever"}
+    response = client.post("/predict", data=data)
+    used = response.text.split("Symptoms used:</strong>")[1].split("</p>")[0]
+    assert used.strip() == "Cough"
+
+
+def test_description_and_input_are_escaped(client):
+    response = client.post("/extract", data={"description": "fever <script>alert(1)</script>"})
+    assert "<script>alert(1)" not in response.text
+
+
+def test_multiline_description_at_the_limit_is_accepted(client):
+    description = "fever\r\n" * 166
+    assert client.post("/extract", data={"description": description}).status_code == 200
+
+
+def test_api_extract_returns_detected_and_negated(client):
+    body = client.post("/api/v1/extract", json={"text": "no fever but cough"}).json()
+    assert [t["tag"] for t in body["detected"]] == ["cough"]
+    assert [t["tag"] for t in body["negated"]] == ["fever"]

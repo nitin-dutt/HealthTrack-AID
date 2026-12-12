@@ -1,7 +1,13 @@
 from fastapi import APIRouter, Depends
 
 from app.model_store import get_predictor
-from app.schemas import ErrorResponse, PredictRequest, PredictResponse
+from app.schemas import (
+    ErrorResponse,
+    ExtractRequest,
+    ExtractResponse,
+    PredictRequest,
+    PredictResponse,
+)
 from app.services import prediction
 
 router = APIRouter(prefix="/api/v1")
@@ -14,3 +20,8 @@ router = APIRouter(prefix="/api/v1")
 )
 def predict(body: PredictRequest, predictor=Depends(get_predictor)):
     return prediction.predict(body, predictor)
+
+
+@router.post("/extract", response_model=ExtractResponse, responses={422: {"model": ErrorResponse}})
+def extract(body: ExtractRequest):
+    return prediction.read_description(body.text, [])

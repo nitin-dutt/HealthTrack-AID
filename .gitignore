@@ -12,3 +12,8 @@ CLAUDE.md
 plan.md
 architecture.md
 schema.md
+
+# intermediate output and local tool settings
+reports/combined.md
+.claude/
+.playwright-mcp/

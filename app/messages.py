@@ -4,7 +4,7 @@ NO_SYMPTOMS = "Please enter at least one symptom"
 UNAVAILABLE = "Unable to predict conditions at this time"
 
 UNRECOGNISED_HINT = (
-    "We couldn't match that to a symptom. Try words like fever, cough or headache, "
+    "We couldn't match that to a symptom. Try words like fever, cough or loose motions, "
     "or pick from the list."
 )
 RETRY_HINT = "Your symptoms are kept. Please try again."

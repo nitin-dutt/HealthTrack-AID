@@ -5,17 +5,7 @@ by symptom overlap so the whole request path can be built and tested first.
 """
 
 from app.schemas import ConditionScore
-
-SYMPTOMS: dict[str, str] = {
-    "fever": "Fever",
-    "cough": "Cough",
-    "headache": "Headache",
-    "sore_throat": "Sore throat",
-    "runny_nose": "Runny nose",
-    "nausea": "Nausea",
-    "diarrhoea": "Diarrhoea",
-    "body_ache": "Body ache",
-}
+from app.services.tagging import SYMPTOMS
 
 _PROFILES = {
     "common_cold": ("Common cold", {"cough", "sore_throat", "runny_nose"}),

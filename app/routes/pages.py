@@ -3,43 +3,80 @@ from fastapi.responses import HTMLResponse
 from pydantic import ValidationError
 
 from app.model_store import get_predictor
-from app.schemas import PredictRequest
+from app.schemas import FormInput
 from app.services import prediction
 from app.templating import templates
 
 router = APIRouter()
 
+INVALID_INPUT = (
+    "Please check the duration (0 to 365 days) and keep the description under 1000 characters."
+)
 
-@router.get("/", response_class=HTMLResponse)
-def form_page(request: Request):
-    return templates.TemplateResponse(request, "index.html", {"form": PredictRequest()})
 
-
-@router.post("/predict", response_class=HTMLResponse)
-def results_page(
-    request: Request,
+def posted_form(
     symptoms: list[str] = Form(default=[]),
     description: str = Form(default=""),
     duration_days: str = Form(default=""),
     severity: str = Form(default=""),
-    predictor=Depends(get_predictor),
-):
+) -> dict:
+    return {
+        "symptoms": symptoms,
+        # Browsers send line breaks as two characters but count them as one.
+        "description": description.replace("\r\n", "\n"),
+        "duration_days": duration_days or None,
+        "severity": severity or None,
+    }
+
+
+def _form_page(request: Request, status_code: int = 200, **context):
+    context.setdefault("form", FormInput())
+    return templates.TemplateResponse(request, "index.html", context, status_code=status_code)
+
+
+def _validate(request: Request, raw: dict):
     try:
-        form = PredictRequest(
-            symptoms=symptoms,
-            description=description,
-            duration_days=duration_days or None,
-            severity=severity or None,
-        )
+        return FormInput(**raw), None
     except ValidationError:
-        context = {
-            "form": PredictRequest(symptoms=symptoms[:100]),
-            "error": "Please check the duration (0 to 365 days) and keep the description under 1000 characters.",
-        }
-        return templates.TemplateResponse(request, "index.html", context, status_code=422)
+        kept = FormInput(symptoms=raw["symptoms"][:200])
+        return None, _form_page(request, 422, form=kept, error=INVALID_INPUT)
+
+
+def _results(request: Request, form: FormInput, predictor):
     try:
         result = prediction.predict(form, predictor)
     except prediction.PredictionError as exc:
-        context = {"form": form, "error": exc.message, "hint": exc.hint}
-        return templates.TemplateResponse(request, "index.html", context, status_code=exc.status)
+        return _form_page(request, exc.status, form=form, error=exc.message, hint=exc.hint)
     return templates.TemplateResponse(request, "results.html", {"form": form, "result": result})
+
+
+@router.get("/", response_class=HTMLResponse)
+def form_page(request: Request):
+    return _form_page(request)
+
+
+@router.post("/extract", response_class=HTMLResponse)
+def confirm_page(request: Request, raw: dict = Depends(posted_form), predictor=Depends(get_predictor)):
+    """The main form posts here. Without a description there is nothing to confirm."""
+    form, invalid = _validate(request, raw)
+    if invalid:
+        return invalid
+    if not form.description.strip():
+        return _results(request, form, predictor)
+    try:
+        found = prediction.read_description(form.description, form.symptoms)
+    except prediction.PredictionError as exc:
+        return _form_page(request, exc.status, form=form, error=exc.message, hint=exc.hint)
+    merged = dict.fromkeys([*form.symptoms, *(t.tag for t in found.detected)])
+    return _form_page(
+        request,
+        form=form.model_copy(update={"symptoms": list(merged)}),
+        confirming=True,
+        found=found,
+    )
+
+
+@router.post("/predict", response_class=HTMLResponse)
+def results_page(request: Request, raw: dict = Depends(posted_form), predictor=Depends(get_predictor)):
+    form, invalid = _validate(request, raw)
+    return invalid or _results(request, form, predictor)

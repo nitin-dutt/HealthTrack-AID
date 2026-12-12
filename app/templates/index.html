@@ -6,17 +6,43 @@
   {% if hint %}<p>{{ hint }}</p>{% endif %}
 </div>
 {% endif %}
-<form method="post" action="/predict" novalidate>
-  <fieldset>
+{% if confirming %}
+<div class="notice" role="status">
+  <strong>Check your symptoms before continuing</strong>
+  {% if found.detected %}
+  <p>Found in your description: {{ found.detected|map(attribute="label")|join(", ") }}. Remove anything that is wrong.</p>
+  {% else %}
+  <p>We found no further symptoms in your description.</p>
+  {% endif %}
+  {% if found.negated %}
+  <p>Not added because you said you do not have it: {{ found.negated|map(attribute="label")|join(", ") }}.</p>
+  {% endif %}
+</div>
+{% endif %}
+<form method="post" action="{{ '/predict' if confirming else '/extract' }}" novalidate>
+  <fieldset id="picker">
     <legend>Select your symptoms</legend>
-    <div class="options">
-      {% for tag, label in symptom_options.items() %}
-      <label><input type="checkbox" name="symptoms" value="{{ tag }}" {% if tag in form.symptoms %}checked{% endif %}> {{ label }}</label>
+    <div id="search-box" hidden>
+      <label for="search">Search symptoms</label>
+      <input type="search" id="search" autocomplete="off" placeholder="For example: fever, loose motions">
+      <ul id="suggestions" aria-live="polite"></ul>
+      <p class="pills-title">Common symptoms</p>
+      <div class="pills">
+        {% for tag in common %}
+        <button type="button" class="pill" data-tag="{{ tag }}" aria-pressed="false">{{ symptom_labels[tag] }}</button>
+        {% endfor %}
+      </div>
+      <p class="pills-title">Selected</p>
+      <div id="chips" class="pills" aria-live="polite"></div>
+    </div>
+    <div class="options" id="all-symptoms">
+      {% for s in vocabulary %}
+      <label><input type="checkbox" name="symptoms" value="{{ s.tag }}" data-label="{{ s.label }}" data-search="{{ ([s.label] + s.aliases)|join('|')|lower }}" {% if s.tag in form.symptoms %}checked{% endif %}> {{ s.label }}</label>
       {% endfor %}
     </div>
   </fieldset>
-  <label for="description">Or describe how you feel (optional)</label>
-  <textarea id="description" name="description" rows="3" maxlength="1000">{{ form.description }}</textarea>
+  <label for="description">{{ "Your description" if confirming else "Or describe how you feel (optional)" }}</label>
+  <textarea id="description" name="description" rows="3" maxlength="1000" {% if confirming %}readonly{% endif %}>{{ form.description }}</textarea>
   <div class="row">
     <label>Days with symptoms (optional)
       <input type="number" name="duration_days" min="0" max="365" value="{{ form.duration_days if form.duration_days is not none else '' }}">
@@ -30,6 +56,10 @@
       </select>
     </label>
   </div>
-  <button type="submit">Check symptoms</button>
+  <div class="row">
+    <button type="submit">Check symptoms</button>
+    {% if confirming %}<a href="/">Start again</a>{% endif %}
+  </div>
 </form>
+<script src="/static/picker.js"></script>
 {% endblock %}

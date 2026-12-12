@@ -1,6 +1,7 @@
 from app import messages
-from app.model_store import SYMPTOMS, ModelUnavailableError
-from app.schemas import PredictRequest, PredictResponse
+from app.model_store import ModelUnavailableError
+from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
+from app.services.tagging import SYMPTOMS, extract
 
 
 class PredictionError(Exception):
@@ -22,17 +23,24 @@ class UnavailableError(PredictionError):
     code, message, hint, status = "unavailable", messages.UNAVAILABLE, messages.RETRY_HINT, 503
 
 
-def _match_text(text: str) -> set[str]:
-    # Placeholder: label match only. Aliases and negation arrive with the tag matcher.
-    lowered = text.lower()
-    return {tag for tag, label in SYMPTOMS.items() if label.lower() in lowered}
+def _tags(tags: list[str]) -> list[Tag]:
+    return [Tag(tag=t, label=SYMPTOMS[t]) for t in tags]
+
+
+def read_description(text: str, selected: list[str]) -> ExtractResponse:
+    """Match free text to symptoms, for the patient to confirm."""
+    if not text.strip() and not selected:
+        raise NoSymptomsError
+    detected, negated = extract(text)
+    if not detected and not any(s in SYMPTOMS for s in selected):
+        raise UnrecognisedError
+    return ExtractResponse(detected=_tags(detected), negated=_tags(negated))
 
 
 def predict(request: PredictRequest, predictor) -> PredictResponse:
-    description = request.description.strip()
-    if not request.symptoms and not description:
+    if not request.symptoms:
         raise NoSymptomsError
-    symptoms = {s for s in request.symptoms if s in SYMPTOMS} | _match_text(description)
+    symptoms = {s for s in request.symptoms if s in SYMPTOMS}
     if not symptoms:
         raise UnrecognisedError
     try:

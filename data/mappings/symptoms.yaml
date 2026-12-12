@@ -1,15 +1,15 @@
 # The single symptom vocabulary. Order here is the model's feature order.
 - tag: fever
   label: "Fever"
-  aliases: ["high temperature", "feeling feverish", "temperature", "bukhar"]
+  aliases: ["high temperature", "feeling feverish", "bukhar", "feverish", "have temperature", "having temperature", "got temperature", "running temperature", "cold and fever", "fever and cold"]
   urgent: false
 - tag: chills
   label: "Chills"
-  aliases: ["shivering", "feeling cold and hot"]
+  aliases: ["shivering", "feeling cold and hot", "shivers"]
   urgent: false
 - tag: sweating
   label: "Sweating"
-  aliases: ["sweats", "sweating a lot"]
+  aliases: ["sweats", "sweating a lot", "cold sweats", "have cold sweats"]
   urgent: false
 - tag: night_sweats
   label: "Night sweats"
@@ -17,7 +17,7 @@
   urgent: false
 - tag: fatigue
   label: "Tiredness"
-  aliases: ["tired", "exhausted", "no energy", "fatigue"]
+  aliases: ["tired", "exhausted", "no energy", "fatigue", "tiredness"]
   urgent: false
 - tag: weakness
   label: "Weakness"
@@ -41,11 +41,11 @@
   urgent: false
 - tag: knee_pain
   label: "Knee pain"
-  aliases: ["pain in knee"]
+  aliases: ["pain in knee", "knee hurts"]
   urgent: false
 - tag: back_pain
   label: "Back pain"
-  aliases: ["backache", "back ache"]
+  aliases: ["backache", "back ache", "back hurts"]
   urgent: false
 - tag: low_back_pain
   label: "Lower back pain"
@@ -65,11 +65,11 @@
   urgent: false
 - tag: headache
   label: "Headache"
-  aliases: ["head pain", "head is pounding", "head is splitting"]
+  aliases: ["head pain", "head is pounding", "head is splitting", "headaches", "head hurts", "head ache"]
   urgent: false
 - tag: dizziness
   label: "Dizziness"
-  aliases: ["giddiness", "giddy", "light headed", "head spinning"]
+  aliases: ["giddiness", "giddy", "light headed", "head spinning", "dizzy", "lightheaded"]
   urgent: false
 - tag: vertigo
   label: "Room spinning (vertigo)"
@@ -125,7 +125,7 @@
   urgent: false
 - tag: cough
   label: "Cough"
-  aliases: ["coughing", "khansi"]
+  aliases: ["coughing", "khansi", "coughs", "cough with phlegm", "wet cough", "cold and cough", "cough and cold"]
   urgent: false
 - tag: phlegm
   label: "Cough with phlegm"
@@ -137,7 +137,7 @@
   urgent: true
 - tag: sore_throat
   label: "Sore throat"
-  aliases: ["throat pain", "throat irritation"]
+  aliases: ["throat pain", "throat irritation", "throat hurts"]
   urgent: false
 - tag: swollen_tonsils
   label: "Swollen tonsils"
@@ -149,7 +149,7 @@
   urgent: false
 - tag: runny_nose
   label: "Runny nose"
-  aliases: ["running nose", "nose running"]
+  aliases: ["running nose", "nose running", "cold and cough", "cough and cold", "caught cold", "cold and fever", "fever and cold", "have cold"]
   urgent: false
 - tag: blocked_nose
   label: "Blocked nose"
@@ -157,7 +157,7 @@
   urgent: false
 - tag: sneezing
   label: "Sneezing"
-  aliases: ["sneezes"]
+  aliases: ["sneezes", "sneeze"]
   urgent: false
 - tag: sinus_pain
   label: "Face or sinus pain"
@@ -169,7 +169,7 @@
   urgent: false
 - tag: breathlessness
   label: "Breathlessness"
-  aliases: ["shortness of breath", "difficulty breathing", "cannot breathe"]
+  aliases: ["shortness of breath", "difficulty breathing", "cannot breathe", "breathless", "unable to breathe", "not able to breathe"]
   urgent: true
 - tag: wheezing
   label: "Wheezing"
@@ -181,7 +181,7 @@
   urgent: false
 - tag: chest_pain
   label: "Chest pain"
-  aliases: ["pain in chest"]
+  aliases: ["pain in chest", "chest hurts", "chest paining"]
   urgent: true
 - tag: palpitations
   label: "Racing heart"
@@ -197,23 +197,23 @@
   urgent: true
 - tag: nausea
   label: "Nausea"
-  aliases: ["feel like vomiting", "queasy"]
+  aliases: ["feel like vomiting", "queasy", "nauseous", "nauseated", "feeling like vomiting"]
   urgent: false
 - tag: vomiting
   label: "Vomiting"
-  aliases: ["throwing up", "puking", "vomit"]
+  aliases: ["throwing up", "puking", "vomit", "vomited", "vomits"]
   urgent: false
 - tag: diarrhoea
   label: "Diarrhoea"
-  aliases: ["diarrhea", "loose motions", "loose motion", "watery stool", "upset stomach"]
+  aliases: ["diarrhea", "loose motions", "loose motion", "watery stool"]
   urgent: false
 - tag: constipation
   label: "Constipation"
-  aliases: ["cannot pass stool", "hard stool"]
+  aliases: ["cannot pass stool", "hard stool", "constipated"]
   urgent: false
 - tag: abdominal_pain
   label: "Stomach pain"
-  aliases: ["stomach ache", "tummy pain", "pain in stomach", "abdominal pain"]
+  aliases: ["stomach ache", "tummy pain", "pain in stomach", "abdominal pain", "upset stomach", "stomach pains", "stomach hurts", "stomachache", "stomach cramps", "abdominal cramps"]
   urgent: false
 - tag: bloating
   label: "Bloating or gas"
@@ -225,7 +225,7 @@
   urgent: false
 - tag: appetite_loss
   label: "Loss of appetite"
-  aliases: ["not hungry", "no appetite"]
+  aliases: ["not hungry", "no appetite", "lost appetite"]
   urgent: false
 - tag: weight_loss
   label: "Weight loss"
@@ -241,11 +241,11 @@
   urgent: false
 - tag: frequent_urination
   label: "Frequent urination"
-  aliases: ["urinating often", "peeing a lot"]
+  aliases: ["urinating often", "peeing a lot", "urinating frequently", "frequent urine"]
   urgent: false
 - tag: painful_urination
   label: "Painful urination"
-  aliases: ["burning urination", "burning while peeing"]
+  aliases: ["burning urination", "burning while peeing", "pain while urinating", "burning while urinating"]
   urgent: false
 - tag: blood_in_urine
   label: "Blood in urine"
@@ -269,11 +269,11 @@
   urgent: false
 - tag: skin_rash
   label: "Skin rash"
-  aliases: ["rash", "rashes", "red spots"]
+  aliases: ["rash", "rashes", "red spots", "skin rashes"]
   urgent: false
 - tag: itching
   label: "Itching"
-  aliases: ["itchy skin", "scratching"]
+  aliases: ["itchy skin", "scratching", "itchy"]
   urgent: false
 - tag: dry_skin
   label: "Dry or flaky skin"
@@ -293,7 +293,7 @@
   urgent: false
 - tag: cold_intolerance
   label: "Feeling unusually cold"
-  aliases: ["cannot tolerate cold"]
+  aliases: ["cannot tolerate cold", "cold hands", "cold feet", "have cold hands", "have cold feet"]
   urgent: false
 - tag: period_pain
   label: "Period pain"
