@@ -9,19 +9,28 @@ from ml.common import INTERIM, REPORTS, load_conditions, load_config, load_tags
 
 
 def generate_rows(condition: dict, tags: list[str], sizes: np.ndarray, config: dict, rng) -> pd.DataFrame:
-    """Sample unique symptom sets from a profile, with symptom counts drawn from the dataset."""
+    """Sample unique symptom sets from a profile, with symptom counts drawn from the dataset.
+
+    Signature symptoms (weight 9 or more) are included with probability weight/10; the
+    rest of the row is filled by weighted sampling. The row target is kept well below the
+    number of possible sets, otherwise removing duplicates would flatten every weight.
+    """
     profile = condition.get("profile")
     if not profile:
         sys.exit(f"condition '{condition['id']}' needs a symptom profile in conditions.yaml")
-    names = list(profile)
-    weights = np.array([profile[n] for n in names], dtype=float)
+    core = {name: weight / 10 for name, weight in profile.items() if weight >= 9}
+    others = [name for name in profile if name not in core]
+    weights = np.array([profile[name] for name in others], dtype=float)
     weights /= weights.sum()
+    target = config["rows_per_generated"]
     seen: set[tuple[str, ...]] = set()
-    for _ in range(config["rows_per_condition"] * 20):
-        size = min(int(rng.choice(sizes)), len(names))
-        picked = tuple(sorted(rng.choice(names, size=size, replace=False, p=weights)))
-        seen.add(picked)
-        if len(seen) >= config["rows_per_condition"]:
+    for _ in range(target * 4):
+        picked = [name for name, chance in core.items() if rng.random() < chance]
+        extra = min(max(int(rng.choice(sizes)) - len(picked), 0), len(others))
+        picked += list(rng.choice(others, size=extra, replace=False, p=weights))
+        if picked:
+            seen.add(tuple(sorted(str(name) for name in picked)))
+        if len(seen) >= target:
             break
     frame = pd.DataFrame([{t: int(t in combo) for t in tags} for combo in sorted(seen)], dtype="int8")
     frame.insert(0, "condition", condition["id"])

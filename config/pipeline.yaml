@@ -1,6 +1,7 @@
 seed: 42
 min_unique_rows: 150        # below this a condition is generated instead of using dataset rows
-rows_per_condition: 500
+rows_per_condition: 500     # cap for dataset conditions
+rows_per_generated: 250     # target for generated conditions
 noise_rate: 0.05            # chance of adding one unrelated symptom to a row
 test_folds: 5               # one fold in five is the held-out test set
 cv_folds: 5

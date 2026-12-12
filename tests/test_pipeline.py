@@ -1,15 +1,16 @@
 import hashlib
 
+import numpy as np
 import pandas as pd
 import pytest
 
 from ml.clean import clean, read_column_map
-from ml.common import load_conditions, load_tags
+from ml.common import load_conditions, load_config, load_tags
 from ml.download import verify
-from ml.generate import build
+from ml.generate import build, generate_rows
 from ml.split import split
 
-CONFIG = {"seed": 1, "min_unique_rows": 2, "rows_per_condition": 40, "noise_rate": 0.0}
+CONFIG = {"seed": 1, "min_unique_rows": 2, "rows_per_condition": 40, "rows_per_generated": 40, "noise_rate": 0.0}
 CONDITIONS = [
     {"id": "a", "dataset_labels": ["alpha", "alpha variant"]},
     {"id": "b", "dataset_labels": [], "profile": {"t1": 5, "t2": 3, "t3": 1}},
@@ -77,3 +78,15 @@ def test_download_rejects_a_changed_file(tmp_path):
     assert verify(path, good) and verify(path, blob)
     path.write_bytes(b"abd")
     assert not verify(path, good) and not verify(path, blob)
+
+
+def test_signature_symptoms_survive_deduplication():
+    tags, config = load_tags(), load_config()
+    sizes = np.array([3, 4, 5, 5, 6, 7])
+    for condition in load_conditions():
+        if not condition.get("profile"):
+            continue
+        frame = generate_rows(condition, tags, sizes, config, np.random.default_rng(0))
+        for tag, weight in condition["profile"].items():
+            if weight >= 9:
+                assert frame[tag].mean() >= 0.75, (condition["id"], tag, frame[tag].mean())
