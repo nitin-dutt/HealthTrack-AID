@@ -1,8 +1,9 @@
 """The symptom vocabulary and the free-text matcher.
 
 Matching is deliberately simple and predictable: known phrases only, longest phrase
-first, with negation ("no fever") recognised when it sits directly before a symptom or
-a list of symptoms. The patient confirms every match before it is used.
+first, with negation ("no fever") recognised when it sits directly before a symptom, or
+symptoms joined by "and" or "or". A comma ends it, so a doubtful symptom is offered rather
+than dropped. The patient confirms every match before it is used.
 """
 
 import re
@@ -21,13 +22,13 @@ COMMON = (
 )
 
 _IGNORED = {"my", "the", "a", "an", "your", "his", "her"}
-_CLAUSE_BREAKS = re.compile(r"[.;:!?\n()]+|\b(?:but|however|although|though|except)\b")
+_CLAUSE_BREAKS = re.compile(r"[.,;:!?\n()]+|\b(?:but|however|although|though|except)\b")
 _NEGATORS = {"no", "not", "without", "never", "nor", "neither", "denies", "deny", "negative", "free"}
 # A phrase containing one of these ("cannot breathe") is itself the complaint.
 _OWN_NEGATION = {"no", "not", "cannot", "unable", "never", "without"}
 # Words that may sit between a negator and a symptom without ending the negation.
 _FILLERS = {
-    ",", "and", "or", "nor", "any", "of", "for", "even", "more", "longer", "been",
+    "and", "or", "nor", "any", "of", "for", "even", "more", "longer", "been",
     "have", "has", "had", "having", "feel", "feeling", "felt", "get", "getting", "got",
     "sign", "signs", "symptom", "symptoms", "history", "experiencing",
 }
@@ -43,7 +44,7 @@ def _normalise(text: str) -> str:
 
 
 def _tokens(clause: str) -> list[str]:
-    return [t for t in re.findall(r"[a-z0-9]+|,", clause) if t not in _IGNORED]
+    return [t for t in re.findall(r"[a-z0-9]+", clause) if t not in _IGNORED]
 
 
 def _phrase_index() -> dict[tuple[str, ...], set[str]]:
@@ -65,7 +66,7 @@ def _negated_after(rest: list[str]) -> bool:
     for pattern in _NEGATED_AFTER:
         if tuple(rest[: len(pattern)]) == pattern:
             following = rest[len(pattern) : len(pattern) + 1]
-            return not following or following[0] in {",", "and", "now"}
+            return not following or following[0] in {"and", "now"}
     return False
 
 
