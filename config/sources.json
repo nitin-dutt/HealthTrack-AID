@@ -1,0 +1,29 @@
+[
+  {
+    "path": "extensive/Final_Augmented_dataset_Diseases_and_Symptoms.csv",
+    "repo": "dhivyeshrk/Disease-Symptom-Extensive-Clean",
+    "revision": "5f2080be444ba0f43c48b923ffc62d3e3b4897f5",
+    "bytes": 190786867,
+    "url": "https://huggingface.co/datasets/dhivyeshrk/Disease-Symptom-Extensive-Clean/resolve/5f2080be444ba0f43c48b923ffc62d3e3b4897f5/Final_Augmented_dataset_Diseases_and_Symptoms.csv",
+    "licence": "mit",
+    "sha256": "8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320"
+  },
+  {
+    "path": "symptom_to_diagnosis/test.jsonl",
+    "repo": "gretelai/symptom_to_diagnosis",
+    "revision": "722cfb0e11f8ae37339c7f573b5e10429b94df49",
+    "bytes": 42506,
+    "url": "https://huggingface.co/datasets/gretelai/symptom_to_diagnosis/resolve/722cfb0e11f8ae37339c7f573b5e10429b94df49/test.jsonl",
+    "licence": "apache-2.0",
+    "git_blob_sha1": "0b7499abcff67b96e62ef6e10b79dc9419953d4f"
+  },
+  {
+    "path": "symptom_to_diagnosis/train.jsonl",
+    "repo": "gretelai/symptom_to_diagnosis",
+    "revision": "722cfb0e11f8ae37339c7f573b5e10429b94df49",
+    "bytes": 170994,
+    "url": "https://huggingface.co/datasets/gretelai/symptom_to_diagnosis/resolve/722cfb0e11f8ae37339c7f573b5e10429b94df49/train.jsonl",
+    "licence": "apache-2.0",
+    "git_blob_sha1": "f012d2690161433bcbac85024605fe04517ba613"
+  }
+]
