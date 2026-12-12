@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}
+<div class="error" role="alert">
+  <strong>{{ error }}</strong>
+  {% if hint %}<p>{{ hint }}</p>{% endif %}
+</div>
+{% endif %}
+<form method="post" action="/predict" novalidate>
+  <fieldset>
+    <legend>Select your symptoms</legend>
+    <div class="options">
+      {% for tag, label in symptom_options.items() %}
+      <label><input type="checkbox" name="symptoms" value="{{ tag }}" {% if tag in form.symptoms %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <label for="description">Or describe how you feel (optional)</label>
+  <textarea id="description" name="description" rows="3" maxlength="1000">{{ form.description }}</textarea>
+  <div class="row">
+    <label>Days with symptoms (optional)
+      <input type="number" name="duration_days" min="0" max="365" value="{{ form.duration_days if form.duration_days is not none else '' }}">
+    </label>
+    <label>Severity (optional)
+      <select name="severity">
+        <option value="">Not specified</option>
+        {% for level in ["mild", "moderate", "severe"] %}
+        <option value="{{ level }}" {% if form.severity == level %}selected{% endif %}>{{ level|title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button type="submit">Check symptoms</button>
+</form>
+{% endblock %}

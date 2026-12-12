@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Possible conditions</h2>
+<ol class="results">
+  {% for c in result.conditions %}
+  <li>
+    <div class="row"><strong>{{ c.label }}</strong><span>{{ "%.0f"|format(c.confidence * 100) }}% model confidence</span></div>
+    <meter min="0" max="1" value="{{ c.confidence }}"></meter>
+    {% if c.matched_symptoms %}<p>Matches: {{ c.matched_symptoms|join(", ") }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% if form.description %}<p><strong>In your words:</strong> {{ form.description }}</p>{% endif %}
+{% if form.duration_days is not none %}<p><strong>Duration:</strong> {{ form.duration_days }} days</p>{% endif %}
+{% if form.severity %}<p><strong>Severity:</strong> {{ form.severity|title }}</p>{% endif %}
+<div class="row no-print">
+  <button type="button" onclick="window.print()">Save as PDF / Print</button>
+  <a href="/">Start again</a>
+</div>
+{% endblock %}

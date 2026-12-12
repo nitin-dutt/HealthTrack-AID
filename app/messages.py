@@ -1,0 +1,14 @@
+"""User-facing messages. The first two are required verbatim by the brief."""
+
+NO_SYMPTOMS = "Please enter at least one symptom"
+UNAVAILABLE = "Unable to predict conditions at this time"
+
+UNRECOGNISED_HINT = (
+    "We couldn't match that to a symptom. Try words like fever, cough or headache, "
+    "or pick from the list."
+)
+RETRY_HINT = "Your symptoms are kept. Please try again."
+DISCLAIMER = (
+    "This is an educational prototype, not a diagnosis. "
+    "Please consult a healthcare provider."
+)
