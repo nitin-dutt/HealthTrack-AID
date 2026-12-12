@@ -4,6 +4,10 @@ from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
 from app.services.tagging import SYMPTOMS, extract
 
 
+# With fewer symptoms than this, results are marked as low confidence.
+MIN_CONFIDENT_SYMPTOMS = 3
+
+
 class PredictionError(Exception):
     code: str
     message: str
@@ -37,7 +41,8 @@ def read_description(text: str, selected: list[str]) -> ExtractResponse:
     return ExtractResponse(detected=_tags(detected), negated=_tags(negated))
 
 
-def predict(request: PredictRequest, predictor) -> PredictResponse:
+def predict(request: PredictRequest, predictor, excluded: list[str] | None = None) -> PredictResponse:
+    """`excluded` holds symptoms the patient denied, which are never suggested back."""
     if not request.symptoms:
         raise NoSymptomsError
     symptoms = {s for s in request.symptoms if s in SYMPTOMS}
@@ -49,8 +54,12 @@ def predict(request: PredictRequest, predictor) -> PredictResponse:
         raise UnavailableError from exc
     if not conditions:
         raise UnavailableError
+    low = len(symptoms) < MIN_CONFIDENT_SYMPTOMS or conditions[0].confidence < predictor.low_confidence_threshold
+    follow_ups = _tags(predictor.follow_ups(conditions, symptoms | set(excluded or []))) if low else []
     return PredictResponse(
         conditions=conditions,
+        low_confidence=low,
+        follow_ups=follow_ups,
         model_version=predictor.version,
         disclaimer=messages.DISCLAIMER,
     )

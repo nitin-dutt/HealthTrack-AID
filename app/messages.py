@@ -7,6 +7,7 @@ UNRECOGNISED_HINT = (
     "We couldn't match that to a symptom. Try words like fever, cough or loose motions, "
     "or pick from the list."
 )
+LOW_CONFIDENCE = "Low confidence: add more symptoms"
 RETRY_HINT = "Your symptoms are kept. Please try again."
 DISCLAIMER = (
     "This is an educational prototype, not a diagnosis. "

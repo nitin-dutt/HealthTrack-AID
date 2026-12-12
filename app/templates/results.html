@@ -1,10 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Possible conditions</h2>
+{% if result.low_confidence %}
+<div class="notice" role="status">
+  <strong>{{ low_confidence_message }}</strong>
+  {% if result.follow_ups %}
+  <form method="post" action="/predict" class="no-print">
+    {% for tag in form.symptoms if tag in symptom_labels %}<input type="hidden" name="symptoms" value="{{ tag }}">{% endfor %}
+    <input type="hidden" name="description" value="{{ form.description }}">
+    <input type="hidden" name="duration_days" value="{{ form.duration_days if form.duration_days is not none else '' }}">
+    <input type="hidden" name="severity" value="{{ form.severity or '' }}">
+    <p class="pills-title">Do you also have any of these? Click to add.</p>
+    <div class="pills">
+      {% for item in result.follow_ups %}<button type="submit" class="pill" name="symptoms" value="{{ item.tag }}">+ {{ item.label }}</button>{% endfor %}
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
 <ol class="results">
   {% for c in result.conditions %}
   <li>
-    <div class="row"><strong>{{ c.label }}</strong><span>{{ "%.0f"|format(c.confidence * 100) }}% model confidence</span></div>
+    <div class="row"><strong>{{ c.label }}</strong><span>{{ c.confidence|percent }} model confidence</span></div>
     <meter min="0" max="1" value="{{ c.confidence }}"></meter>
     {% if c.matched_symptoms %}<p>Matches: {{ c.matched_symptoms|join(", ") }}</p>{% endif %}
   </li>

@@ -6,6 +6,8 @@ from fastapi.testclient import TestClient
 from app import messages
 from app.main import create_app
 from app.model_store import ModelUnavailableError, get_predictor
+from app.services.tagging import SYMPTOMS
+from app.templating import percent
 
 
 class BrokenPredictor:
@@ -139,3 +141,40 @@ def test_api_extract_returns_detected_and_negated(client):
     body = client.post("/api/v1/extract", json={"text": "no fever but cough"}).json()
     assert [t["tag"] for t in body["detected"]] == ["cough"]
     assert [t["tag"] for t in body["negated"]] == ["fever"]
+
+
+def test_two_symptoms_are_marked_low_confidence_with_follow_ups(client):
+    response = client.post("/predict", data={"symptoms": ["fever", "cough"]})
+    assert messages.LOW_CONFIDENCE in response.text
+    pills = re.findall(r'class="pill" name="symptoms" value="(\w+)"', response.text)
+    assert len(pills) == 4 and not {"fever", "cough"} & set(pills)
+
+
+def test_clicking_a_follow_up_adds_it_and_keeps_the_details(client):
+    data = {"symptoms": ["fever", "cough", "night_sweats"], "duration_days": "4", "severity": "mild"}
+    response = client.post("/predict", data=data)
+    assert response.status_code == 200
+    assert "Night sweats" in response.text and "4 days" in response.text and "Mild" in response.text
+
+
+def test_clear_case_has_no_low_confidence_note(client):
+    response = client.post("/predict", data={"symptoms": ["fever", "chills", "sweating", "headache"]})
+    assert messages.LOW_CONFIDENCE not in response.text
+
+
+def test_denied_symptom_is_never_suggested(client):
+    first = client.post("/predict", data={"symptoms": ["fever", "cough"]})
+    suggested = re.findall(r'class="pill" name="symptoms" value="(\w+)"', first.text)[0]
+    label = SYMPTOMS[suggested].lower()
+    again = client.post("/predict", data={"symptoms": ["fever", "cough"], "description": f"no {label}"})
+    assert f'class="pill" name="symptoms" value="{suggested}"' not in again.text
+
+
+def test_api_reports_low_confidence_and_follow_ups(client):
+    body = client.post("/api/v1/predict", json={"symptoms": ["fever"]}).json()
+    assert body["low_confidence"] is True and body["follow_ups"]
+
+
+@pytest.mark.parametrize("score, shown", [(1.0, ">99%"), (0.995, ">99%"), (0.99, "99%"), (0.5, "50%"), (0.004, "<1%"), (0.0, "<1%")])
+def test_confidence_never_reads_as_certainty(score, shown):
+    assert percent(score) == shown

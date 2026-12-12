@@ -40,6 +40,8 @@ class ConditionScore(BaseModel):
 
 class PredictResponse(BaseModel):
     conditions: list[ConditionScore]
+    low_confidence: bool = False
+    follow_ups: list[Tag] = Field(default_factory=list)
     model_version: str
     disclaimer: str
 

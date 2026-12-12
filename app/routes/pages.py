@@ -2,9 +2,11 @@ from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import HTMLResponse
 from pydantic import ValidationError
 
+from app import messages
 from app.model_store import get_predictor
 from app.schemas import FormInput
 from app.services import prediction
+from app.services.tagging import extract
 from app.templating import templates
 
 router = APIRouter()
@@ -44,10 +46,12 @@ def _validate(request: Request, raw: dict):
 
 def _results(request: Request, form: FormInput, predictor):
     try:
-        result = prediction.predict(form, predictor)
+        _, denied = extract(form.description)
+        result = prediction.predict(form, predictor, excluded=denied)
     except prediction.PredictionError as exc:
         return _form_page(request, exc.status, form=form, error=exc.message, hint=exc.hint)
-    return templates.TemplateResponse(request, "results.html", {"form": form, "result": result})
+    context = {"form": form, "result": result, "low_confidence_message": messages.LOW_CONFIDENCE}
+    return templates.TemplateResponse(request, "results.html", context)
 
 
 @router.get("/", response_class=HTMLResponse)
