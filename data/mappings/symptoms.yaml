@@ -1,0 +1,413 @@
+# The single symptom vocabulary. Order here is the model's feature order.
+- tag: fever
+  label: "Fever"
+  aliases: ["high temperature", "feeling feverish", "temperature", "bukhar"]
+  urgent: false
+- tag: chills
+  label: "Chills"
+  aliases: ["shivering", "feeling cold and hot"]
+  urgent: false
+- tag: sweating
+  label: "Sweating"
+  aliases: ["sweats", "sweating a lot"]
+  urgent: false
+- tag: night_sweats
+  label: "Night sweats"
+  aliases: ["sweating at night"]
+  urgent: false
+- tag: fatigue
+  label: "Tiredness"
+  aliases: ["tired", "exhausted", "no energy", "fatigue"]
+  urgent: false
+- tag: weakness
+  label: "Weakness"
+  aliases: ["feeling weak"]
+  urgent: false
+- tag: body_ache
+  label: "Body ache"
+  aliases: ["body pain", "body pains", "muscle pain", "aching all over"]
+  urgent: false
+- tag: joint_pain
+  label: "Joint pain"
+  aliases: ["pain in joints", "aching joints"]
+  urgent: false
+- tag: joint_swelling
+  label: "Joint swelling"
+  aliases: ["swollen joints", "swollen knee"]
+  urgent: false
+- tag: joint_stiffness
+  label: "Joint stiffness"
+  aliases: ["stiff joints"]
+  urgent: false
+- tag: knee_pain
+  label: "Knee pain"
+  aliases: ["pain in knee"]
+  urgent: false
+- tag: back_pain
+  label: "Back pain"
+  aliases: ["backache", "back ache"]
+  urgent: false
+- tag: low_back_pain
+  label: "Lower back pain"
+  aliases: ["lower back ache"]
+  urgent: false
+- tag: neck_pain
+  label: "Neck pain"
+  aliases: ["pain in neck"]
+  urgent: false
+- tag: neck_stiffness
+  label: "Stiff neck"
+  aliases: ["neck stiffness"]
+  urgent: false
+- tag: muscle_cramps
+  label: "Muscle cramps"
+  aliases: ["cramps", "muscle spasm"]
+  urgent: false
+- tag: headache
+  label: "Headache"
+  aliases: ["head pain", "head is pounding", "head is splitting"]
+  urgent: false
+- tag: dizziness
+  label: "Dizziness"
+  aliases: ["giddiness", "giddy", "light headed", "head spinning"]
+  urgent: false
+- tag: vertigo
+  label: "Room spinning (vertigo)"
+  aliases: ["room is spinning", "vertigo"]
+  urgent: false
+- tag: light_sensitivity
+  label: "Sensitivity to light"
+  aliases: ["light hurts my eyes"]
+  urgent: false
+- tag: confusion
+  label: "Confusion"
+  aliases: ["confused", "disoriented"]
+  urgent: true
+- tag: blurred_vision
+  label: "Blurred vision"
+  aliases: ["blurry vision", "cannot see clearly"]
+  urgent: false
+- tag: eye_redness
+  label: "Red eyes"
+  aliases: ["red eye", "pink eye"]
+  urgent: false
+- tag: itchy_eyes
+  label: "Itchy eyes"
+  aliases: ["itching eyes"]
+  urgent: false
+- tag: watery_eyes
+  label: "Watery eyes"
+  aliases: ["eyes watering", "tears"]
+  urgent: false
+- tag: eye_discharge
+  label: "Eye discharge"
+  aliases: ["sticky eyes", "pus in eye"]
+  urgent: false
+- tag: eye_pain
+  label: "Eye pain"
+  aliases: ["pain behind the eyes", "burning eyes"]
+  urgent: false
+- tag: ear_pain
+  label: "Ear pain"
+  aliases: ["earache", "ear ache"]
+  urgent: false
+- tag: ear_discharge
+  label: "Ear discharge"
+  aliases: ["fluid from ear", "pus from ear"]
+  urgent: false
+- tag: reduced_hearing
+  label: "Reduced hearing"
+  aliases: ["blocked ear", "cannot hear properly"]
+  urgent: false
+- tag: ringing_ears
+  label: "Ringing in ears"
+  aliases: ["buzzing in ear"]
+  urgent: false
+- tag: cough
+  label: "Cough"
+  aliases: ["coughing", "khansi"]
+  urgent: false
+- tag: phlegm
+  label: "Cough with phlegm"
+  aliases: ["mucus", "sputum", "wet cough"]
+  urgent: false
+- tag: coughing_blood
+  label: "Coughing blood"
+  aliases: ["blood in cough", "blood in sputum"]
+  urgent: true
+- tag: sore_throat
+  label: "Sore throat"
+  aliases: ["throat pain", "throat irritation"]
+  urgent: false
+- tag: swollen_tonsils
+  label: "Swollen tonsils"
+  aliases: ["tonsils swollen"]
+  urgent: false
+- tag: swallowing_difficulty
+  label: "Difficulty swallowing"
+  aliases: ["painful to swallow", "hard to swallow"]
+  urgent: false
+- tag: runny_nose
+  label: "Runny nose"
+  aliases: ["running nose", "nose running"]
+  urgent: false
+- tag: blocked_nose
+  label: "Blocked nose"
+  aliases: ["stuffy nose", "nasal congestion"]
+  urgent: false
+- tag: sneezing
+  label: "Sneezing"
+  aliases: ["sneezes"]
+  urgent: false
+- tag: sinus_pain
+  label: "Face or sinus pain"
+  aliases: ["pain in face", "sinus pain"]
+  urgent: false
+- tag: loss_of_smell
+  label: "Loss of smell or taste"
+  aliases: ["cannot smell", "no taste"]
+  urgent: false
+- tag: breathlessness
+  label: "Breathlessness"
+  aliases: ["shortness of breath", "difficulty breathing", "cannot breathe"]
+  urgent: true
+- tag: wheezing
+  label: "Wheezing"
+  aliases: ["whistling breath"]
+  urgent: false
+- tag: chest_tightness
+  label: "Chest tightness"
+  aliases: ["tight chest"]
+  urgent: false
+- tag: chest_pain
+  label: "Chest pain"
+  aliases: ["pain in chest"]
+  urgent: true
+- tag: palpitations
+  label: "Racing heart"
+  aliases: ["palpitations", "heart beating fast"]
+  urgent: false
+- tag: fainting
+  label: "Fainting"
+  aliases: ["fainted", "passed out", "blackout"]
+  urgent: true
+- tag: one_sided_weakness
+  label: "Weakness on one side"
+  aliases: ["one side weakness", "face drooping"]
+  urgent: true
+- tag: nausea
+  label: "Nausea"
+  aliases: ["feel like vomiting", "queasy"]
+  urgent: false
+- tag: vomiting
+  label: "Vomiting"
+  aliases: ["throwing up", "puking", "vomit"]
+  urgent: false
+- tag: diarrhoea
+  label: "Diarrhoea"
+  aliases: ["diarrhea", "loose motions", "loose motion", "watery stool", "upset stomach"]
+  urgent: false
+- tag: constipation
+  label: "Constipation"
+  aliases: ["cannot pass stool", "hard stool"]
+  urgent: false
+- tag: abdominal_pain
+  label: "Stomach pain"
+  aliases: ["stomach ache", "tummy pain", "pain in stomach", "abdominal pain"]
+  urgent: false
+- tag: bloating
+  label: "Bloating or gas"
+  aliases: ["gas", "bloated", "stomach swelling"]
+  urgent: false
+- tag: heartburn
+  label: "Heartburn or acidity"
+  aliases: ["acidity", "acid reflux", "burning in chest", "sour burps"]
+  urgent: false
+- tag: appetite_loss
+  label: "Loss of appetite"
+  aliases: ["not hungry", "no appetite"]
+  urgent: false
+- tag: weight_loss
+  label: "Weight loss"
+  aliases: ["losing weight"]
+  urgent: false
+- tag: weight_gain
+  label: "Weight gain"
+  aliases: ["gaining weight"]
+  urgent: false
+- tag: excessive_thirst
+  label: "Excessive thirst"
+  aliases: ["very thirsty"]
+  urgent: false
+- tag: frequent_urination
+  label: "Frequent urination"
+  aliases: ["urinating often", "peeing a lot"]
+  urgent: false
+- tag: painful_urination
+  label: "Painful urination"
+  aliases: ["burning urination", "burning while peeing"]
+  urgent: false
+- tag: blood_in_urine
+  label: "Blood in urine"
+  aliases: ["red urine"]
+  urgent: false
+- tag: dark_urine
+  label: "Dark or smelly urine"
+  aliases: ["dark urine", "yellow urine"]
+  urgent: false
+- tag: blood_in_stool
+  label: "Blood in stool"
+  aliases: ["blood in motion"]
+  urgent: false
+- tag: yellow_skin
+  label: "Yellow skin or eyes"
+  aliases: ["jaundice", "yellow eyes"]
+  urgent: false
+- tag: pale_skin
+  label: "Pale skin"
+  aliases: ["looking pale"]
+  urgent: false
+- tag: skin_rash
+  label: "Skin rash"
+  aliases: ["rash", "rashes", "red spots"]
+  urgent: false
+- tag: itching
+  label: "Itching"
+  aliases: ["itchy skin", "scratching"]
+  urgent: false
+- tag: dry_skin
+  label: "Dry or flaky skin"
+  aliases: ["peeling skin", "scaly skin"]
+  urgent: false
+- tag: skin_sores
+  label: "Skin sores or patches"
+  aliases: ["blisters", "skin patches", "bumps"]
+  urgent: false
+- tag: bleeding_gums
+  label: "Bleeding gums"
+  aliases: ["gums bleeding"]
+  urgent: false
+- tag: swollen_glands
+  label: "Swollen glands"
+  aliases: ["swollen lymph nodes", "lumps in neck"]
+  urgent: false
+- tag: cold_intolerance
+  label: "Feeling unusually cold"
+  aliases: ["cannot tolerate cold"]
+  urgent: false
+- tag: period_pain
+  label: "Period pain"
+  aliases: ["menstrual cramps", "painful periods"]
+  urgent: false
+- tag: pelvic_pain
+  label: "Pelvic pain"
+  aliases: ["lower pelvis pain"]
+  urgent: false
+- tag: heavy_periods
+  label: "Heavy periods"
+  aliases: ["heavy bleeding in periods"]
+  urgent: false
+- tag: hoarse_voice
+  label: "Hoarse voice"
+  aliases: ["voice change", "lost my voice"]
+  urgent: false
+- tag: throat_lump
+  label: "Lump or tightness in throat"
+  aliases: ["throat feels tight"]
+  urgent: false
+- tag: allergic_reaction
+  label: "Allergic reaction"
+  aliases: ["allergy", "allergic"]
+  urgent: false
+- tag: nosebleed
+  label: "Nosebleed"
+  aliases: ["bleeding from nose", "nose bleed"]
+  urgent: false
+- tag: vomiting_blood
+  label: "Vomiting blood"
+  aliases: ["blood in vomit"]
+  urgent: true
+- tag: stool_changes
+  label: "Change in stool"
+  aliases: ["black stool", "stool colour change"]
+  urgent: false
+- tag: swollen_eye
+  label: "Swollen eye or eyelid"
+  aliases: ["puffy eyes"]
+  urgent: false
+- tag: ear_fluid
+  label: "Fluid or redness in ear"
+  aliases: ["red ear"]
+  urgent: false
+- tag: hip_pain
+  label: "Hip pain"
+  aliases: ["pain in hip"]
+  urgent: false
+- tag: side_pain
+  label: "Side or flank pain"
+  aliases: ["pain in side", "flank pain"]
+  urgent: false
+- tag: urine_retention
+  label: "Difficulty passing urine"
+  aliases: ["cannot pass urine", "urine not coming"]
+  urgent: false
+- tag: vaginal_discharge
+  label: "Vaginal discharge"
+  aliases: ["white discharge"]
+  urgent: false
+- tag: vaginal_itching
+  label: "Vaginal itching"
+  aliases: ["itching down there"]
+  urgent: false
+- tag: irregular_periods
+  label: "Irregular periods"
+  aliases: ["missed periods", "periods not regular"]
+  urgent: false
+- tag: pimples
+  label: "Pimples or acne"
+  aliases: ["acne", "pimples"]
+  urgent: false
+- tag: scalp_problem
+  label: "Scalp itching or flaking"
+  aliases: ["itchy scalp", "dandruff"]
+  urgent: false
+- tag: hair_loss
+  label: "Hair loss or thinning"
+  aliases: ["hair fall"]
+  urgent: false
+- tag: skin_swelling
+  label: "Skin swelling"
+  aliases: ["swelling on skin"]
+  urgent: false
+- tag: memory_problems
+  label: "Memory problems"
+  aliases: ["forgetful"]
+  urgent: false
+- tag: shoulder_pain
+  label: "Shoulder pain"
+  aliases: ["pain in shoulder"]
+  urgent: false
+- tag: arm_pain
+  label: "Arm or elbow pain"
+  aliases: ["pain in arm", "elbow pain"]
+  urgent: false
+- tag: hand_wrist_pain
+  label: "Hand or wrist pain"
+  aliases: ["wrist pain", "hand pain", "finger pain"]
+  urgent: false
+- tag: leg_pain
+  label: "Leg pain"
+  aliases: ["pain in leg"]
+  urgent: false
+- tag: foot_ankle_pain
+  label: "Foot or ankle pain"
+  aliases: ["ankle pain", "foot pain", "toe pain"]
+  urgent: false
+- tag: arm_swelling
+  label: "Swelling in arm or hand"
+  aliases: ["swollen hand", "swollen wrist"]
+  urgent: false
+- tag: leg_swelling
+  label: "Swelling in leg or foot"
+  aliases: ["swollen ankle", "swollen foot", "swollen leg"]
+  urgent: false

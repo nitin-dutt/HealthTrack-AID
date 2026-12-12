@@ -1,0 +1,378 @@
+source_column,tag,action
+anxiety and nervousness,,drop
+depression,,drop
+shortness of breath,breathlessness,map
+depressive or psychotic symptoms,,drop
+sharp chest pain,chest_pain,map
+dizziness,dizziness,map
+insomnia,,drop
+abnormal involuntary movements,,drop
+chest tightness,chest_tightness,map
+palpitations,palpitations,map
+irregular heartbeat,,drop
+breathing fast,,drop
+hoarse voice,hoarse_voice,map
+sore throat,sore_throat,map
+difficulty speaking,,drop
+cough,cough,map
+nasal congestion,blocked_nose,map
+throat swelling,,drop
+diminished hearing,reduced_hearing,map
+lump in throat,throat_lump,map
+throat feels tight,throat_lump,map
+difficulty in swallowing,swallowing_difficulty,map
+skin swelling,skin_swelling,map
+retention of urine,urine_retention,map
+groin mass,,drop
+leg pain,leg_pain,map
+hip pain,hip_pain,map
+suprapubic pain,pelvic_pain,map
+blood in stool,blood_in_stool,map
+lack of growth,,drop
+emotional symptoms,,drop
+elbow weakness,,drop
+back weakness,,drop
+pus in sputum,,drop
+symptoms of the scrotum and testes,,drop
+swelling of scrotum,,drop
+pain in testicles,,drop
+flatulence,bloating,map
+pus draining from ear,ear_discharge,map
+jaundice,yellow_skin,map
+mass in scrotum,,drop
+white discharge from eye,eye_discharge,map
+irritable infant,,drop
+abusing alcohol,,drop
+fainting,fainting,map
+hostile behavior,,drop
+drug abuse,,drop
+sharp abdominal pain,abdominal_pain,map
+feeling ill,,drop
+vomiting,vomiting,map
+headache,headache,map
+nausea,nausea,map
+diarrhea,diarrhoea,map
+vaginal itching,vaginal_itching,map
+vaginal dryness,,drop
+painful urination,painful_urination,map
+involuntary urination,,drop
+pain during intercourse,,drop
+frequent urination,frequent_urination,map
+lower abdominal pain,abdominal_pain,map
+vaginal discharge,vaginal_discharge,map
+blood in urine,blood_in_urine,map
+hot flashes,sweating,map
+intermenstrual bleeding,irregular_periods,map
+hand or finger pain,hand_wrist_pain,map
+wrist pain,hand_wrist_pain,map
+hand or finger swelling,arm_swelling,map
+arm pain,arm_pain,map
+wrist swelling,arm_swelling,map
+arm stiffness or tightness,,drop
+arm swelling,arm_swelling,map
+hand or finger stiffness or tightness,,drop
+wrist stiffness or tightness,,drop
+lip swelling,,drop
+toothache,,drop
+abnormal appearing skin,skin_sores,map
+skin lesion,skin_sores,map
+acne or pimples,pimples,map
+dry lips,,drop
+facial pain,sinus_pain,map
+mouth ulcer,,drop
+skin growth,,drop
+eye deviation,,drop
+diminished vision,blurred_vision,map
+double vision,,drop
+cross-eyed,,drop
+symptoms of eye,,drop
+pain in eye,eye_pain,map
+eye moves abnormally,,drop
+abnormal movement of eyelid,,drop
+foreign body sensation in eye,,drop
+irregular appearing scalp,scalp_problem,map
+swollen lymph nodes,swollen_glands,map
+back pain,back_pain,map
+neck pain,neck_pain,map
+low back pain,low_back_pain,map
+pain of the anus,,drop
+pain during pregnancy,,drop
+pelvic pain,pelvic_pain,map
+impotence,,drop
+infant spitting up,,drop
+vomiting blood,vomiting_blood,map
+regurgitation,heartburn,map
+burning abdominal pain,abdominal_pain,map
+restlessness,,drop
+symptoms of infants,,drop
+wheezing,wheezing,map
+peripheral edema,,drop
+neck mass,,drop
+ear pain,ear_pain,map
+jaw swelling,,drop
+mouth dryness,,drop
+neck swelling,,drop
+knee pain,knee_pain,map
+foot or toe pain,foot_ankle_pain,map
+bowlegged or knock-kneed,,drop
+ankle pain,foot_ankle_pain,map
+bones are painful,,drop
+knee weakness,weakness,map
+elbow pain,arm_pain,map
+knee swelling,joint_swelling,map
+skin moles,,drop
+knee lump or mass,,drop
+weight gain,weight_gain,map
+problems with movement,,drop
+knee stiffness or tightness,joint_stiffness,map
+leg swelling,leg_swelling,map
+foot or toe swelling,leg_swelling,map
+heartburn,heartburn,map
+smoking problems,,drop
+muscle pain,body_ache,map
+infant feeding problem,,drop
+recent weight loss,weight_loss,map
+problems with shape or size of breast,,drop
+underweight,,drop
+difficulty eating,,drop
+scanty menstrual flow,,drop
+vaginal pain,,drop
+vaginal redness,,drop
+vulvar irritation,,drop
+weakness,weakness,map
+decreased heart rate,,drop
+increased heart rate,palpitations,map
+bleeding or discharge from nipple,,drop
+ringing in ear,ringing_ears,map
+plugged feeling in ear,reduced_hearing,map
+itchy ear(s),,drop
+frontal headache,headache,map
+fluid in ear,ear_fluid,map
+neck stiffness or tightness,neck_stiffness,map
+spots or clouds in vision,blurred_vision,map
+eye redness,eye_redness,map
+lacrimation,watery_eyes,map
+itchiness of eye,itchy_eyes,map
+blindness,blurred_vision,map
+eye burns or stings,eye_pain,map
+itchy eyelid,,drop
+feeling cold,cold_intolerance,map
+decreased appetite,appetite_loss,map
+excessive appetite,,drop
+excessive anger,,drop
+loss of sensation,,drop
+focal weakness,one_sided_weakness,map
+slurring words,,drop
+symptoms of the face,,drop
+disturbance of memory,memory_problems,map
+paresthesia,,drop
+side pain,side_pain,map
+fever,fever,map
+shoulder pain,shoulder_pain,map
+shoulder stiffness or tightness,,drop
+shoulder weakness,,drop
+arm cramps or spasms,,drop
+shoulder swelling,,drop
+tongue lesions,,drop
+leg cramps or spasms,muscle_cramps,map
+abnormal appearing tongue,,drop
+ache all over,body_ache,map
+lower body pain,,drop
+problems during pregnancy,,drop
+spotting or bleeding during pregnancy,,drop
+cramps and spasms,muscle_cramps,map
+upper abdominal pain,abdominal_pain,map
+stomach bloating,bloating,map
+changes in stool appearance,stool_changes,map
+unusual color or odor to urine,dark_urine,map
+kidney mass,,drop
+swollen abdomen,,drop
+symptoms of prostate,,drop
+leg stiffness or tightness,,drop
+difficulty breathing,breathlessness,map
+rib pain,,drop
+joint pain,joint_pain,map
+muscle stiffness or tightness,,drop
+pallor,pale_skin,map
+hand or finger lump or mass,,drop
+chills,chills,map
+groin pain,,drop
+fatigue,fatigue,map
+abdominal distention,bloating,map
+regurgitation.1,heartburn,map
+symptoms of the kidneys,,drop
+melena,stool_changes,map
+flushing,,drop
+coughing up sputum,phlegm,map
+seizures,,drop
+delusions or hallucinations,,drop
+shoulder cramps or spasms,,drop
+joint stiffness or tightness,joint_stiffness,map
+pain or soreness of breast,,drop
+excessive urination at night,frequent_urination,map
+bleeding from eye,,drop
+rectal bleeding,blood_in_stool,map
+constipation,constipation,map
+temper problems,,drop
+coryza,runny_nose,map
+wrist weakness,,drop
+eye strain,,drop
+hemoptysis,coughing_blood,map
+lymphedema,,drop
+skin on leg or foot looks infected,,drop
+allergic reaction,allergic_reaction,map
+congestion in chest,chest_tightness,map
+muscle swelling,,drop
+pus in urine,,drop
+abnormal size or shape of ear,,drop
+low back weakness,,drop
+sleepiness,,drop
+apnea,,drop
+abnormal breathing sounds,wheezing,map
+excessive growth,,drop
+elbow cramps or spasms,,drop
+feeling hot and cold,chills,map
+blood clots during menstrual periods,heavy_periods,map
+absence of menstruation,,drop
+pulling at ears,ear_pain,map
+gum pain,,drop
+redness in ear,ear_fluid,map
+fluid retention,leg_swelling,map
+flu-like syndrome,,drop
+sinus congestion,blocked_nose,map
+painful sinuses,sinus_pain,map
+fears and phobias,,drop
+recent pregnancy,,drop
+uterine contractions,,drop
+burning chest pain,heartburn,map
+back cramps or spasms,,drop
+stiffness all over,joint_stiffness,map
+"muscle cramps, contractures, or spasms",muscle_cramps,map
+low back cramps or spasms,,drop
+back mass or lump,,drop
+nosebleed,nosebleed,map
+long menstrual periods,irregular_periods,map
+heavy menstrual flow,heavy_periods,map
+unpredictable menstruation,irregular_periods,map
+painful menstruation,period_pain,map
+infertility,,drop
+frequent menstruation,,drop
+sweating,sweating,map
+mass on eyelid,,drop
+swollen eye,swollen_eye,map
+eyelid swelling,swollen_eye,map
+eyelid lesion or rash,,drop
+unwanted hair,,drop
+symptoms of bladder,,drop
+irregular appearing nails,,drop
+itching of skin,itching,map
+hurts to breath,,drop
+nailbiting,,drop
+"skin dryness, peeling, scaliness, or roughness",dry_skin,map
+skin on arm or hand looks infected,,drop
+skin irritation,,drop
+itchy scalp,scalp_problem,map
+hip swelling,,drop
+incontinence of stool,,drop
+foot or toe cramps or spasms,,drop
+warts,,drop
+bumps on penis,,drop
+too little hair,hair_loss,map
+foot or toe lump or mass,,drop
+skin rash,skin_rash,map
+mass or swelling around the anus,,drop
+low back swelling,,drop
+ankle swelling,leg_swelling,map
+hip lump or mass,,drop
+drainage in throat,,drop
+dry or flaky scalp,,drop
+premenstrual tension or irritability,,drop
+feeling hot,,drop
+feet turned in,,drop
+foot or toe stiffness or tightness,,drop
+pelvic pressure,,drop
+elbow swelling,,drop
+elbow stiffness or tightness,,drop
+early or late onset of menopause,,drop
+mass on ear,,drop
+bleeding from ear,,drop
+hand or finger weakness,,drop
+low self-esteem,,drop
+throat irritation,sore_throat,map
+itching of the anus,,drop
+swollen or red tonsils,swollen_tonsils,map
+irregular belly button,,drop
+swollen tongue,,drop
+lip sore,,drop
+vulvar sore,,drop
+hip stiffness or tightness,,drop
+mouth pain,,drop
+arm weakness,,drop
+leg lump or mass,,drop
+disturbance of smell or taste,loss_of_smell,map
+discharge in stools,,drop
+penis pain,,drop
+loss of sex drive,,drop
+obsessions and compulsions,,drop
+antisocial behavior,,drop
+neck cramps or spasms,,drop
+pupils unequal,,drop
+poor circulation,,drop
+thirst,excessive_thirst,map
+sleepwalking,,drop
+skin oiliness,,drop
+sneezing,sneezing,map
+bladder mass,,drop
+knee cramps or spasms,,drop
+premature ejaculation,,drop
+leg weakness,,drop
+posture problems,,drop
+bleeding in mouth,,drop
+tongue bleeding,,drop
+change in skin mole size or color,,drop
+penis redness,,drop
+penile discharge,,drop
+shoulder lump or mass,,drop
+polyuria,frequent_urination,map
+cloudy eye,,drop
+hysterical behavior,,drop
+arm lump or mass,,drop
+nightmares,,drop
+bleeding gums,bleeding_gums,map
+pain in gums,,drop
+bedwetting,,drop
+diaper rash,,drop
+lump or mass of breast,,drop
+vaginal bleeding after menopause,,drop
+infrequent menstruation,,drop
+mass on vulva,,drop
+jaw pain,,drop
+itching of scrotum,,drop
+postpartum problems of the breast,,drop
+eyelid retracted,,drop
+hesitancy,,drop
+elbow lump or mass,,drop
+muscle weakness,,drop
+throat redness,sore_throat,map
+joint swelling,joint_swelling,map
+tongue pain,,drop
+redness in or around nose,,drop
+wrinkles on skin,,drop
+foot or toe weakness,,drop
+hand or finger cramps or spasms,,drop
+back stiffness or tightness,,drop
+wrist lump or mass,,drop
+skin pain,,drop
+low back stiffness or tightness,,drop
+low urine output,,drop
+skin on head or neck looks infected,,drop
+stuttering or stammering,,drop
+problems with orgasm,,drop
+nose deformity,,drop
+lump over jaw,,drop
+sore in nose,,drop
+hip weakness,,drop
+back swelling,,drop
+ankle stiffness or tightness,,drop
+ankle weakness,,drop
+neck weakness,,drop
