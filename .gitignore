@@ -17,3 +17,7 @@ schema.md
 reports/combined.md
 .claude/
 .playwright-mcp/
+
+# local experiment tracking
+mlflow.db
+mlartifacts/

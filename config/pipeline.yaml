@@ -6,3 +6,4 @@ noise_rate: 0.05            # chance of adding one unrelated symptom to a row
 test_folds: 5               # one fold in five is the held-out test set
 cv_folds: 5
 top_k: 3
+tie_tolerance: 0.002        # CV scores closer than this are treated as equal
