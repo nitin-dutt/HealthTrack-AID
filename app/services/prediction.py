@@ -1,6 +1,7 @@
 from app import messages
 from app.model_store import ModelUnavailableError
 from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
+from app.services.safety import urgent_reasons
 from app.services.tagging import SYMPTOMS, extract
 
 
@@ -58,6 +59,7 @@ def predict(request: PredictRequest, predictor, excluded: list[str] | None = Non
     follow_ups = _tags(predictor.follow_ups(conditions, symptoms | set(excluded or []))) if low else []
     return PredictResponse(
         conditions=conditions,
+        urgent=urgent_reasons(symptoms, request.severity),
         low_confidence=low,
         follow_ups=follow_ups,
         model_version=predictor.version,

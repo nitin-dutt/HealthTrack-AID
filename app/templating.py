@@ -16,6 +16,6 @@ def percent(score: float) -> str:
 
 
 templates.env.filters["percent"] = percent
-templates.env.globals.update(
+templates.env.globals.update(urgent_message=messages.URGENT, 
     vocabulary=VOCABULARY, symptom_labels=SYMPTOMS, common=COMMON, disclaimer=messages.DISCLAIMER
 )

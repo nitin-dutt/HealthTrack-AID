@@ -1,0 +1,6 @@
+{% if urgent %}
+<div class="error" role="alert">
+  <strong>{{ urgent_message }}</strong>
+  <p>Because you reported: {{ urgent|join(", ") }}.</p>
+</div>
+{% endif %}

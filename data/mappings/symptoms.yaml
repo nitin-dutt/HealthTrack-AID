@@ -258,7 +258,7 @@
 - tag: blood_in_stool
   label: "Blood in stool"
   aliases: ["blood in motion"]
-  urgent: false
+  urgent: true
 - tag: yellow_skin
   label: "Yellow skin or eyes"
   aliases: ["jaundice", "yellow eyes"]

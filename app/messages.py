@@ -8,6 +8,7 @@ UNRECOGNISED_HINT = (
     "or pick from the list."
 )
 LOW_CONFIDENCE = "Low confidence: add more symptoms"
+URGENT = "Please see a doctor promptly. In an emergency, call 112."
 RETRY_HINT = "Your symptoms are kept. Please try again."
 DISCLAIMER = (
     "This is an educational prototype, not a diagnosis. "
