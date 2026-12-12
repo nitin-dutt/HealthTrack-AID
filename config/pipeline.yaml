@@ -7,3 +7,9 @@ test_folds: 5               # one fold in five is the held-out test set
 cv_folds: 5
 top_k: 3
 tie_tolerance: 0.002        # CV scores closer than this are treated as equal
+# Fixed from cross-validation results before the test set was read, with a safety margin.
+quality_gate:
+  top3_accuracy_min: 0.97
+  top3_two_symptoms_min: 0.85
+  macro_f1_min: 0.90
+  ece_max: 0.03
