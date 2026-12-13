@@ -123,8 +123,8 @@ def test_picker_only_submission_skips_confirmation(client):
 def test_prediction_uses_only_confirmed_symptoms(client):
     data = {"symptoms": "cough", "description": "chest pain and fever"}
     response = client.post("/predict", data=data)
-    used = response.text.split("Symptoms used:</strong>")[1].split("</p>")[0]
-    assert used.strip() == "Cough"
+    used = response.text.split("<dt>Symptoms</dt>")[1].split("</dd>")[0]
+    assert used.replace("<dd>", "").strip() == "Cough"
 
 
 def test_description_and_input_are_escaped(client):
@@ -178,3 +178,41 @@ def test_api_reports_low_confidence_and_follow_ups(client):
 @pytest.mark.parametrize("score, shown", [(1.0, ">99%"), (0.995, ">99%"), (0.99, "99%"), (0.5, "50%"), (0.004, "<1%"), (0.0, "<1%")])
 def test_confidence_never_reads_as_certainty(score, shown):
     assert percent(score) == shown
+
+
+def test_every_page_offers_three_sizes_with_medium_as_default(client):
+    for response in (client.get("/"), client.post("/predict", data={"symptoms": "fever"})):
+        assert 'data-size="medium"' in response.text
+        assert all(f'data-set-size="{size}"' in response.text for size in ("small", "medium", "large"))
+    assert client.get("/static/size.js").status_code == 200
+
+
+def test_confirmation_sits_next_to_the_button(client):
+    page = client.post("/extract", data={"description": "I have a headache"}).text
+    assert page.index("How bad is it?") < page.index("Please check this is right") < page.index("Yes, show results")
+
+
+def test_the_in_page_check_uses_the_api(client):
+    body = client.post("/api/v1/extract", json={"text": "I have fever and loose motions, no cough"}).json()
+    assert [t["tag"] for t in body["detected"]] == ["fever", "diarrhoea"]
+    assert [t["tag"] for t in body["negated"]] == ["cough"]
+    assert client.get("/static/confirm.js").status_code == 200
+
+
+def test_the_page_carries_the_messages_and_hooks_the_script_needs(client):
+    page = client.get("/").text
+    assert f'data-empty-message="{messages.NO_SYMPTOMS}"' in page
+    for hook in ('id="symptom-form"', 'id="notice-slot"', 'id="description"', 'id="all-symptoms"',
+                 "data-urgent-message=", "data-crisis-message="):
+        assert hook in page
+
+
+def test_api_wrong_types_use_the_documented_error_shape(client):
+    body = client.post("/api/v1/predict", json={"symptoms": "fever"}).json()
+    assert body["code"] == "invalid_input" and body["message"] == messages.INVALID_REQUEST
+    assert body["hint"].startswith("symptoms")
+
+
+def test_doubting_a_symptom_does_not_add_it(client):
+    body = client.post("/api/v1/extract", json={"text": "I have a cough. I do not think I have a fever"}).json()
+    assert [t["tag"] for t in body["detected"]] == ["cough"]

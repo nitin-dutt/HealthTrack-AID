@@ -30,6 +30,8 @@ class ExtractResponse(BaseModel):
     detected: list[Tag]
     negated: list[Tag]
     guessed: list[Tag] = Field(default_factory=list)  # also listed in `detected`
+    urgent: list[str] = Field(default_factory=list)
+    crisis: bool = False
 
 
 class ConditionScore(BaseModel):
@@ -42,6 +44,7 @@ class ConditionScore(BaseModel):
 class PredictResponse(BaseModel):
     conditions: list[ConditionScore]
     urgent: list[str] = Field(default_factory=list)
+    crisis: bool = False
     low_confidence: bool = False
     follow_ups: list[Tag] = Field(default_factory=list)
     model_version: str
@@ -49,6 +52,8 @@ class PredictResponse(BaseModel):
 
 
 class ErrorResponse(BaseModel):
-    code: Literal["no_symptoms", "unrecognised", "unavailable"]
+    code: Literal["no_symptoms", "unrecognised", "unavailable", "invalid_input"]
     message: str
     hint: str = ""
+    urgent: list[str] = Field(default_factory=list)
+    crisis: bool = False

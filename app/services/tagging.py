@@ -40,7 +40,9 @@ def _normalise(text: str) -> str:
     text = text.lower().replace("’", "'")
     text = re.sub(r"\b(?:can't|cant|can not)\b", "cannot", text)
     text = re.sub(r"\b(do|does|did|is|was|have|has|had)(?:n't|nt)\b", r"\1 not", text)
-    return text.replace("'", "")
+    text = text.replace("'", "")
+    # "I do not think I have a fever" denies the fever.
+    return re.sub(r"\b(?:do|does) not (?:think|believe) (?:that )?(?:(?:i|he|she) )?", "not ", text)
 
 
 def _tokens(clause: str) -> list[str]:

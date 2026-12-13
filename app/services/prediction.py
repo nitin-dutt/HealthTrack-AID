@@ -1,7 +1,7 @@
 from app import messages
 from app.model_store import ModelUnavailableError
 from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
-from app.services.safety import urgent_reasons
+from app.services.safety import is_crisis, urgent_reasons
 from app.services.semantic import get_matcher
 from app.services.tagging import SYMPTOMS, extract
 
@@ -14,6 +14,11 @@ class PredictionError(Exception):
     message: str
     hint: str = ""
     status: int
+
+    def __init__(self, urgent: list[str] | None = None, crisis: bool = False):
+        """Warnings travel with the error, so they show even when there is nothing to predict."""
+        super().__init__()
+        self.urgent, self.crisis = urgent or [], crisis
 
 
 class NoSymptomsError(PredictionError):
@@ -36,13 +41,16 @@ def read_description(text: str, selected: list[str]) -> ExtractResponse:
     """Match free text to symptoms, for the patient to confirm."""
     if not text.strip() and not selected:
         raise NoSymptomsError
+    urgent, crisis = urgent_reasons(set(selected), text=text), is_crisis(text)
     detected, negated = extract(text)
     matcher = get_matcher()
     guessed = matcher.suggest(text, exclude={*detected, *negated, *selected}) if matcher else []
     detected = detected + guessed
     if not detected and not any(s in SYMPTOMS for s in selected):
-        raise UnrecognisedError
-    return ExtractResponse(detected=_tags(detected), negated=_tags(negated), guessed=_tags(guessed))
+        raise UnrecognisedError(urgent, crisis)
+    return ExtractResponse(
+        detected=_tags(detected), negated=_tags(negated), guessed=_tags(guessed), urgent=urgent, crisis=crisis
+    )
 
 
 def predict(request: PredictRequest, predictor, excluded: list[str] | None = None) -> PredictResponse:
@@ -55,9 +63,9 @@ def predict(request: PredictRequest, predictor, excluded: list[str] | None = Non
     try:
         conditions = predictor.predict(symptoms)
     except ModelUnavailableError as exc:
-        raise UnavailableError from exc
+        raise UnavailableError(urgent_reasons(symptoms, request.severity)) from exc
     if not conditions:
-        raise UnavailableError
+        raise UnavailableError(urgent_reasons(symptoms, request.severity))
     low = len(symptoms) < MIN_CONFIDENT_SYMPTOMS or conditions[0].confidence < predictor.low_confidence_threshold
     follow_ups = _tags(predictor.follow_ups(conditions, symptoms | set(excluded or []))) if low else []
     return PredictResponse(

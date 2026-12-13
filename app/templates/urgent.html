@@ -1,6 +1,13 @@
+{% if crisis %}
+<div class="banner urgent" role="alert">
+  <strong>{{ crisis_message }}</strong>
+  <a class="button danger no-print" href="tel:14416">Call 14416</a>
+</div>
+{% endif %}
 {% if urgent %}
-<div class="error" role="alert">
+<div class="banner urgent" role="alert">
   <strong>{{ urgent_message }}</strong>
   <p>Because you reported: {{ urgent|join(", ") }}.</p>
+  <a class="button danger no-print" href="tel:112">Call 112</a>
 </div>
 {% endif %}

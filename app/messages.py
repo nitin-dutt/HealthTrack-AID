@@ -9,6 +9,11 @@ UNRECOGNISED_HINT = (
 )
 LOW_CONFIDENCE = "Low confidence: add more symptoms"
 URGENT = "Please see a doctor promptly. In an emergency, call 112."
+CRISIS = (
+    "You are not alone. Please call Tele-MANAS on 14416 (free, day and night). "
+    "If you are in danger now, call 112."
+)
+INVALID_REQUEST = "The request is not valid"
 RETRY_HINT = "Your symptoms are kept. Please try again."
 DISCLAIMER = (
     "This is an educational prototype, not a diagnosis. "

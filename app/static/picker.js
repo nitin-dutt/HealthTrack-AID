@@ -1,4 +1,4 @@
-// Search box, pills and chips on top of the checkbox list, which stays the form data.
+// Big buttons and a search box on top of the checkbox list, which stays the form data.
 // Searching happens in the browser, so nothing typed here is sent anywhere.
 (() => {
   const list = document.getElementById("all-symptoms");
@@ -7,6 +7,9 @@
   const chips = document.getElementById("chips");
   const pills = [...document.querySelectorAll(".pill")];
   const boxes = [...list.querySelectorAll("input")];
+  const showAll = document.getElementById("show-all");
+  const field = document.getElementById("field");
+  const quickTitle = document.getElementById("quick-title");
   const byTag = new Map(boxes.map((box) => [box.value, box]));
 
   const button = (text, className, onClick) => {
@@ -52,7 +55,8 @@
     }));
     if (search.value.trim() && !found.length) {
       const item = document.createElement("li");
-      item.textContent = "No matching symptom. You can describe it in the box below.";
+      item.className = "empty";
+      item.textContent = "Not found. Write it in your own words below.";
       suggestions.append(item);
     }
   };
@@ -63,29 +67,54 @@
     search.focus();
   };
 
+  // Chosen symptoms sit inside the search box, each with a cross to remove it.
   const render = () => {
     const selected = boxes.filter((box) => box.checked);
     chips.replaceChildren(...selected.map((box) => {
-      const chip = button(box.dataset.label + " \u00d7", "chip", () => set(box, false));
+      const chip = button(box.dataset.label, "chip", () => {
+        set(box, false);
+        search.focus();
+      });
       chip.setAttribute("aria-label", "Remove " + box.dataset.label);
       return chip;
     }));
-    if (!selected.length) chips.textContent = "Nothing selected yet.";
-    pills.forEach((pill) => pill.setAttribute("aria-pressed", byTag.get(pill.dataset.tag).checked));
+    search.placeholder = selected.length ? "Add more symptoms" : "Type a symptom, like fever";
+    pills.forEach((pill) => { pill.hidden = byTag.get(pill.dataset.tag).checked; });
+    quickTitle.hidden = pills.every((pill) => pill.hidden);
     suggest();
   };
 
-  pills.forEach((pill) => pill.addEventListener("click", () => {
-    const box = byTag.get(pill.dataset.tag);
-    set(box, !box.checked);
-  }));
+  pills.forEach((pill) => pill.addEventListener("click", () => set(byTag.get(pill.dataset.tag), true)));
+  field.addEventListener("click", (event) => { if (event.target === field) search.focus(); });
   search.addEventListener("input", suggest);
+  search.addEventListener("focus", suggest);
+  // Close the overlay on Escape, or when attention moves away from the search box.
+  const close = () => suggestions.replaceChildren();
+  const combo = document.getElementById("combo");
+  combo.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
+  combo.addEventListener("focusout", (event) => { if (!combo.contains(event.relatedTarget)) close(); });
+  suggestions.addEventListener("mousedown", (event) => event.preventDefault());  // keep focus while choosing
+  document.addEventListener("pointerdown", (event) => { if (!combo.contains(event.target)) close(); });
   search.addEventListener("keydown", (event) => {
+    if (event.key === "Backspace" && !search.value) {  // removes the last pill, as in an address field
+      const last = boxes.filter((box) => box.checked).at(-1);
+      if (last) set(last, false);
+    }
     if (event.key !== "Enter") return;
     event.preventDefault();  // Enter adds the first suggestion instead of submitting.
     const [first] = matches();
     if (first) pick(first);
   });
+
+  boxes.forEach((box) => box.addEventListener("change", render));
+  showAll.addEventListener("click", () => {
+    list.hidden = !list.hidden;
+    showAll.setAttribute("aria-expanded", String(!list.hidden));
+    showAll.textContent = list.hidden ? "Show all symptoms" : "Hide all symptoms";
+  });
+
+  // Alphabetical, so a symptom is easy to find by eye.
+  list.append(...boxes.map((box) => box.parentElement).sort((a, b) => a.textContent.trim().localeCompare(b.textContent.trim())));
 
   list.hidden = true;
   document.getElementById("search-box").hidden = false;

@@ -6,7 +6,7 @@ from app import messages
 from app.model_store import get_predictor
 from app.schemas import FormInput
 from app.services import prediction
-from app.services.safety import urgent_reasons
+from app.services.safety import is_crisis, urgent_reasons
 from app.services.tagging import extract
 from app.templating import templates
 
@@ -49,13 +49,14 @@ def _results(request: Request, form: FormInput, predictor):
     try:
         described, denied = extract(form.description)
         # Warnings also cover the patient's own words, and still show if the model fails.
-        urgent = urgent_reasons({*form.symptoms, *described}, form.severity)
+        urgent = urgent_reasons({*form.symptoms, *described}, form.severity, form.description)
+        crisis = is_crisis(form.description)
         result = prediction.predict(form, predictor, excluded=denied)
     except prediction.PredictionError as exc:
         return _form_page(
-            request, exc.status, form=form, error=exc.message, hint=exc.hint, urgent=urgent
+            request, exc.status, form=form, error=exc.message, hint=exc.hint, urgent=urgent, crisis=crisis
         )
-    context = {"form": form, "result": result, "low_confidence_message": messages.LOW_CONFIDENCE, "urgent": urgent}
+    context = {"form": form, "result": result, "low_confidence_message": messages.LOW_CONFIDENCE, "urgent": urgent, "crisis": crisis}
     return templates.TemplateResponse(request, "results.html", context)
 
 
@@ -75,13 +76,18 @@ def confirm_page(request: Request, raw: dict = Depends(posted_form), predictor=D
     try:
         found = prediction.read_description(form.description, form.symptoms)
     except prediction.PredictionError as exc:
-        return _form_page(request, exc.status, form=form, error=exc.message, hint=exc.hint)
+        return _form_page(
+            request, exc.status, form=form, error=exc.message, hint=exc.hint,
+            urgent=exc.urgent, crisis=exc.crisis,
+        )
     merged = dict.fromkeys([*form.symptoms, *(t.tag for t in found.detected)])
     return _form_page(
         request,
         form=form.model_copy(update={"symptoms": list(merged)}),
         confirming=True,
         found=found,
+        urgent=found.urgent,
+        crisis=found.crisis,
     )
 
 

@@ -133,7 +133,7 @@
   urgent: false
 - tag: coughing_blood
   label: "Coughing blood"
-  aliases: ["blood in cough", "blood in sputum"]
+  aliases: ["blood in cough", "blood in sputum", "coughing up blood", "cough up blood", "coughed up blood", "spitting blood", "blood when coughing"]
   urgent: true
 - tag: sore_throat
   label: "Sore throat"
@@ -189,11 +189,11 @@
   urgent: false
 - tag: fainting
   label: "Fainting"
-  aliases: ["fainted", "passed out", "blackout"]
+  aliases: ["fainted", "passed out", "blackout", "unconscious", "not waking up"]
   urgent: true
 - tag: one_sided_weakness
-  label: "Weakness on one side"
-  aliases: ["one side weakness", "face drooping"]
+  label: "Weakness on one side or slurred speech"
+  aliases: ["one side weakness", "face drooping", "weakness on one side", "face is drooping", "drooping face", "speech is slurred", "slurred speech"]
   urgent: true
 - tag: nausea
   label: "Nausea"
@@ -325,7 +325,7 @@
   urgent: false
 - tag: vomiting_blood
   label: "Vomiting blood"
-  aliases: ["blood in vomit"]
+  aliases: ["blood in vomit", "threw up blood", "throwing up blood", "vomiting up blood", "vomited blood", "vomit blood", "puking blood"]
   urgent: true
 - tag: stool_changes
   label: "Change in stool"

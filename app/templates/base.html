@@ -1,14 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-size="medium">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HealthTrack Symptom Checker</title>
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="preload" href="/static/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/static/size.js"></script>
 </head>
 <body>
-  <header><h1>HealthTrack Symptom Checker</h1></header>
-  <main>{% block content %}{% endblock %}</main>
-  <footer>{{ disclaimer }}</footer>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/">HealthTrack</a>
+      <span class="product">Symptom Checker</span>
+      <div id="size-control" role="group" aria-label="Text and button size" hidden>
+        <button type="button" data-set-size="small" title="Small" aria-label="Small size">A</button>
+        <button type="button" data-set-size="medium" title="Medium" aria-label="Medium size">A</button>
+        <button type="button" data-set-size="large" title="Large" aria-label="Large size">A</button>
+      </div>
+    </div>
+  </header>
+  <div class="masthead">
+    <div class="wrap">
+      <nav class="crumbs no-print" aria-label="Breadcrumb">
+        <ol>
+          {% for key, text in [("symptoms", "Symptoms"), ("check", "Check"), ("results", "Results")] %}
+          <li>{% if key == step %}<span aria-current="page">{{ text }}</span>{% elif key == "symptoms" %}<a href="/">{{ text }}</a>{% else %}<span>{{ text }}</span>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </nav>
+      {% block heading %}{% endblock %}
+    </div>
+  </div>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="wrap">{{ disclaimer }}</footer>
 </body>
 </html>

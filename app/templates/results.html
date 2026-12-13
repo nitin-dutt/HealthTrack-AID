@@ -1,9 +1,14 @@
 {% extends "base.html" %}
+{% set step = "results" %}
+{% block heading %}
+<h1>What it could be</h1>
+<p class="lead">These are not certain. A doctor can tell you what it really is.</p>
+{% endblock %}
 {% block content %}
 {% include "urgent.html" %}
-<h2>Possible conditions</h2>
+<div class="layout results-layout">
 {% if result.low_confidence %}
-<div class="notice" role="status">
+<div class="banner info no-print followups" role="status">
   <strong>{{ low_confidence_message }}</strong>
   {% if result.follow_ups %}
   <form method="post" action="/predict" class="no-print">
@@ -11,7 +16,7 @@
     <input type="hidden" name="description" value="{{ form.description }}">
     <input type="hidden" name="duration_days" value="{{ form.duration_days if form.duration_days is not none else '' }}">
     <input type="hidden" name="severity" value="{{ form.severity or '' }}">
-    <p class="pills-title">Do you also have any of these? Click to add.</p>
+    <p>Do you also have any of these? Tap to add it.</p>
     <div class="pills">
       {% for item in result.follow_ups %}<button type="submit" class="pill" name="symptoms" value="{{ item.tag }}">+ {{ item.label }}</button>{% endfor %}
     </div>
@@ -19,21 +24,37 @@
   {% endif %}
 </div>
 {% endif %}
-<ol class="results">
+<ol class="results main-col">
   {% for c in result.conditions %}
-  <li>
-    <div class="row"><strong>{{ c.label }}</strong><span>{{ c.confidence|percent }} model confidence</span></div>
-    <meter min="0" max="1" value="{{ c.confidence }}"></meter>
-    {% if c.matched_symptoms %}<p>Matches: {{ c.matched_symptoms|join(", ") }}</p>{% endif %}
+  <li class="{{ 'top' if loop.first and not result.low_confidence }}">
+    <div class="row">
+      <strong>{{ c.label }}</strong>
+      <span class="match">{{ ("Early guess" if c.confidence >= 0.15 else "Weak match") if result.low_confidence else "Strong match" if c.confidence >= 0.5 else "Possible match" if c.confidence >= 0.15 else "Weak match" }}</span>
+    </div>
+    <meter min="0" max="1" value="{{ c.confidence }}" aria-label="{{ c.label }} model confidence"></meter>
+    <p class="percent">{{ c.confidence|percent }} model confidence</p>
+    {% if c.matched_symptoms %}<p>Because you have: {{ c.matched_symptoms|join(", ") }}</p>{% endif %}
   </li>
   {% endfor %}
 </ol>
-<p><strong>Symptoms used:</strong> {% for tag in form.symptoms if tag in symptom_labels %}{{ symptom_labels[tag] }}{{ ", " if not loop.last }}{% endfor %}</p>
-{% if form.description %}<p><strong>In your words:</strong> {{ form.description }}</p>{% endif %}
-{% if form.duration_days is not none %}<p><strong>Duration:</strong> {{ form.duration_days }} days</p>{% endif %}
-{% if form.severity %}<p><strong>Severity:</strong> {{ form.severity|title }}</p>{% endif %}
-<div class="row no-print">
-  <button type="button" onclick="window.print()">Save as PDF / Print</button>
-  <a href="/">Start again</a>
+
+<div class="side">
+<section class="summary">
+  <h2>What you told us</h2>
+  <dl>
+    <dt>Symptoms</dt>
+    <dd>{% for tag in form.symptoms if tag in symptom_labels %}{{ symptom_labels[tag] }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    {% if form.description %}<dt>In your words</dt><dd>{{ form.description }}</dd>{% endif %}
+    {% if form.duration_days is not none %}<dt>Since</dt><dd>{{ form.duration_days }} day{{ "" if form.duration_days == 1 else "s" }}</dd>{% endif %}
+    {% if form.severity %}<dt>How bad</dt><dd>{{ form.severity|title }}</dd>{% endif %}
+  </dl>
+</section>
+
+<div class="action no-print">
+  <p class="hint">Show this page to your doctor</p>
+  <button type="button" class="button primary" onclick="window.print()">Print or save this page</button>
+  <a class="button secondary" href="/">Start again</a>
+</div>
+</div>
 </div>
 {% endblock %}
