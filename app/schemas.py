@@ -57,3 +57,19 @@ class ErrorResponse(BaseModel):
     hint: str = ""
     urgent: list[str] = Field(default_factory=list)
     crisis: bool = False
+
+
+class Health(BaseModel):
+    status: Literal["ok", "degraded"]
+    model_loaded: bool
+    model_version: str
+    text_matching: bool
+
+
+class Metrics(BaseModel):
+    requests: int
+    errors: int
+    predictions: int
+    low_confidence: int
+    unrecognised: int
+    unavailable: int

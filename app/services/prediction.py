@@ -1,6 +1,7 @@
 from app import messages
 from app.model_store import ModelUnavailableError
 from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
+from app.services import monitoring
 from app.services.safety import is_crisis, urgent_reasons
 from app.services.semantic import get_matcher
 from app.services.tagging import SYMPTOMS, extract
@@ -47,6 +48,7 @@ def read_description(text: str, selected: list[str]) -> ExtractResponse:
     guessed = matcher.suggest(text, exclude={*detected, *negated, *selected}) if matcher else []
     detected = detected + guessed
     if not detected and not any(s in SYMPTOMS for s in selected):
+        monitoring.count("unrecognised")
         raise UnrecognisedError(urgent, crisis)
     return ExtractResponse(
         detected=_tags(detected), negated=_tags(negated), guessed=_tags(guessed), urgent=urgent, crisis=crisis
@@ -59,15 +61,21 @@ def predict(request: PredictRequest, predictor, excluded: list[str] | None = Non
         raise NoSymptomsError
     symptoms = {s for s in request.symptoms if s in SYMPTOMS}
     if not symptoms:
+        monitoring.count("unrecognised")
         raise UnrecognisedError
     try:
         conditions = predictor.predict(symptoms)
     except ModelUnavailableError as exc:
+        monitoring.count("unavailable")
         raise UnavailableError(urgent_reasons(symptoms, request.severity)) from exc
     if not conditions:
+        monitoring.count("unavailable")
         raise UnavailableError(urgent_reasons(symptoms, request.severity))
     low = len(symptoms) < MIN_CONFIDENT_SYMPTOMS or conditions[0].confidence < predictor.low_confidence_threshold
     follow_ups = _tags(predictor.follow_ups(conditions, symptoms | set(excluded or []))) if low else []
+    monitoring.count("predictions")
+    if low:
+        monitoring.count("low_confidence")
     return PredictResponse(
         conditions=conditions,
         urgent=urgent_reasons(symptoms, request.severity),

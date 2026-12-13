@@ -1,4 +1,4 @@
-"""Optional matching of everyday wording with a local Hugging Face embedding model.
+"""Matching of everyday wording with a local Hugging Face embedding model.
 
 On when the model is installed; HEALTHTRACK_HF=0 switches it off. It only looks at phrases the alias list did not recognise,
 skips any clause containing a negation, and its matches are confirmed by the patient.

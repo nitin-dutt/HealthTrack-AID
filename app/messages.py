@@ -13,6 +13,10 @@ CRISIS = (
     "You are not alone. Please call Tele-MANAS on 14416 (free, day and night). "
     "If you are in danger now, call 112."
 )
+MODEL_DOWN = (
+    "We can't give suggestions right now. Please try again later, "
+    "or see a doctor if you feel unwell."
+)
 INVALID_REQUEST = "The request is not valid"
 RETRY_HINT = "Your symptoms are kept. Please try again."
 DISCLAIMER = (

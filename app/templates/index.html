@@ -6,6 +6,11 @@
 {% endblock %}
 {% block content %}
 {% include "urgent.html" %}
+{% if model_down %}
+<div class="banner error" role="alert">
+  <strong>{{ model_down_message }}</strong>
+</div>
+{% endif %}
 <form method="post" action="{{ '/predict' if confirming else '/extract' }}" novalidate class="layout" id="symptom-form" data-empty-message="{{ no_symptoms_message }}" data-urgent-message="{{ urgent_message }}" data-crisis-message="{{ crisis_message }}">
   <section class="step main-col">
     <h2><span class="number">1</span> Choose what you feel</h2>

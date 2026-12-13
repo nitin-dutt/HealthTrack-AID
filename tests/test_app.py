@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from app import messages
 from app.main import create_app
-from app.model_store import ModelUnavailableError, get_predictor
+from app.model_store import ModelUnavailableError, UnavailablePredictor, get_predictor
 from app.services.tagging import SYMPTOMS
 from app.templating import percent
 
@@ -216,3 +216,10 @@ def test_api_wrong_types_use_the_documented_error_shape(client):
 def test_doubting_a_symptom_does_not_add_it(client):
     body = client.post("/api/v1/extract", json={"text": "I have a cough. I do not think I have a fever"}).json()
     assert [t["tag"] for t in body["detected"]] == ["cough"]
+
+
+def test_form_warns_up_front_when_the_model_failed_to_load(app, client):
+    assert messages.MODEL_DOWN.split(".")[0] not in _text(client.get("/"))
+    app.dependency_overrides[get_predictor] = UnavailablePredictor
+    page = _text(client.get("/"))
+    assert messages.MODEL_DOWN in page and "Show results" in page  # urgent warnings still work

@@ -8,8 +8,9 @@ from fastapi.staticfiles import StaticFiles
 
 from app import messages
 from app.model_store import get_predictor
-from app.routes import api, pages
+from app.routes import api, ops, pages
 from app.schemas import ErrorResponse
+from app.services import monitoring
 from app.services.prediction import PredictionError
 from app.services.semantic import get_matcher
 
@@ -21,6 +22,16 @@ def create_app() -> FastAPI:
     app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
     app.include_router(pages.router)
     app.include_router(api.router)
+    app.include_router(ops.router)
+
+    @app.middleware("http")
+    async def count_requests(request: Request, call_next):
+        response = await call_next(request)
+        if not request.url.path.startswith(("/static", "/health", "/metrics")):
+            monitoring.count("requests")
+            if response.status_code >= 500:
+                monitoring.count("errors")
+        return response
 
     @app.exception_handler(PredictionError)
     def prediction_error(_: Request, exc: PredictionError) -> JSONResponse:

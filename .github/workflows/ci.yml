@@ -34,4 +34,5 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
           curl -sf -X POST http://127.0.0.1:8000/api/v1/predict \
             -H "Content-Type: application/json" -d '{"symptoms": ["fever", "chills"]}' | grep -q '"confidence"'
+          curl -sf http://127.0.0.1:8000/health | grep -q '"status":"ok"'
           docker logs app

@@ -3,7 +3,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import ValidationError
 
 from app import messages
-from app.model_store import get_predictor
+from app.model_store import UnavailablePredictor, get_predictor
 from app.schemas import FormInput
 from app.services import prediction
 from app.services.safety import is_crisis, urgent_reasons
@@ -61,8 +61,9 @@ def _results(request: Request, form: FormInput, predictor):
 
 
 @router.get("/", response_class=HTMLResponse)
-def form_page(request: Request):
-    return _form_page(request)
+def form_page(request: Request, predictor=Depends(get_predictor)):
+    # Say so before the patient fills anything in, not after.
+    return _form_page(request, model_down=isinstance(predictor, UnavailablePredictor))
 
 
 @router.post("/extract", response_class=HTMLResponse)
@@ -86,6 +87,7 @@ def confirm_page(request: Request, raw: dict = Depends(posted_form), predictor=D
         form=form.model_copy(update={"symptoms": list(merged)}),
         confirming=True,
         found=found,
+        model_down=isinstance(predictor, UnavailablePredictor),
         urgent=found.urgent,
         crisis=found.crisis,
     )
