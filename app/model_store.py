@@ -59,6 +59,11 @@ class Predictor:
     def follow_ups(self, conditions: list[ConditionScore], selected: set[str]) -> list[str]:
         return separating_symptoms(self.metadata["condition_symptoms"], conditions, selected)
 
+    def typical(self, condition_id: str, exclude: set[str], limit: int = 5) -> list[str]:
+        """The condition's most frequent symptoms in the training data, leaving out `exclude`."""
+        shares = self.metadata["condition_symptoms"][condition_id]
+        return sorted(set(shares) - exclude, key=lambda tag: (-shares[tag], tag))[:limit]
+
     def predict(self, symptoms: set[str], top_k: int = 3) -> list[ConditionScore]:
         try:
             features = np.array([[int(tag in symptoms) for tag in self.metadata["tags"]]], dtype="int8")

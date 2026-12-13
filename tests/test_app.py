@@ -223,3 +223,16 @@ def test_form_warns_up_front_when_the_model_failed_to_load(app, client):
     app.dependency_overrides[get_predictor] = UnavailablePredictor
     page = _text(client.get("/"))
     assert messages.MODEL_DOWN in page and "Show results" in page  # urgent warnings still work
+
+
+def test_each_condition_offers_common_symptoms_not_yet_mentioned(client):
+    body = client.post("/api/v1/predict", json={"symptoms": ["fever", "cough"]}).json()
+    for condition in body["conditions"]:
+        tags = [t["tag"] for t in condition["also_common"]]
+        assert 1 <= len(tags) <= 5 and not {"fever", "cough"} & set(tags)
+        assert not {t["tag"] for t in body["follow_ups"]} & set(tags)
+
+
+def test_denied_symptoms_are_not_offered_back(client):
+    page = client.post("/predict", data={"symptoms": "cough", "description": "no fever"}).text
+    assert "Also common with this" in page and 'value="fever"' not in page

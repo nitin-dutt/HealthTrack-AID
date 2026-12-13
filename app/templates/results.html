@@ -6,21 +6,25 @@
 {% endblock %}
 {% block content %}
 {% include "urgent.html" %}
+{% for line in result.advice %}
+<div class="banner info" role="status"><strong>{{ line }}</strong></div>
+{% endfor %}
+{# Every "+ symptom" button submits this form, so what the patient already told us is kept. #}
+<form method="post" action="/predict" id="add-symptom">
+  {% for tag in form.symptoms if tag in symptom_labels %}<input type="hidden" name="symptoms" value="{{ tag }}">{% endfor %}
+  <input type="hidden" name="description" value="{{ form.description }}">
+  <input type="hidden" name="duration_days" value="{{ form.duration_days if form.duration_days is not none else '' }}">
+  <input type="hidden" name="severity" value="{{ form.severity or '' }}">
+</form>
 <div class="layout results-layout">
 {% if result.low_confidence %}
 <div class="banner info no-print followups" role="status">
   <strong>{{ low_confidence_message }}</strong>
   {% if result.follow_ups %}
-  <form method="post" action="/predict" class="no-print">
-    {% for tag in form.symptoms if tag in symptom_labels %}<input type="hidden" name="symptoms" value="{{ tag }}">{% endfor %}
-    <input type="hidden" name="description" value="{{ form.description }}">
-    <input type="hidden" name="duration_days" value="{{ form.duration_days if form.duration_days is not none else '' }}">
-    <input type="hidden" name="severity" value="{{ form.severity or '' }}">
-    <p>Do you also have any of these? Tap to add it.</p>
-    <div class="pills">
-      {% for item in result.follow_ups %}<button type="submit" class="pill" name="symptoms" value="{{ item.tag }}">+ {{ item.label }}</button>{% endfor %}
-    </div>
-  </form>
+  <p>Do you also have any of these? Tap to add it.</p>
+  <div class="pills">
+    {% for item in result.follow_ups %}<button type="submit" form="add-symptom" class="pill" name="symptoms" value="{{ item.tag }}">+ {{ item.label }}</button>{% endfor %}
+  </div>
   {% endif %}
 </div>
 {% endif %}
@@ -34,6 +38,14 @@
     <meter min="0" max="1" value="{{ c.confidence }}" aria-label="{{ c.label }} model confidence"></meter>
     <p class="percent">{{ c.confidence|percent }} model confidence</p>
     {% if c.matched_symptoms %}<p>Because you have: {{ c.matched_symptoms|join(", ") }}</p>{% endif %}
+    {% if c.also_common %}
+    <div class="also no-print">
+      <p>Also common with this, which you didn't mention. Tap any you have.</p>
+      <div class="pills">
+        {% for item in c.also_common %}<button type="submit" form="add-symptom" class="pill also-pill" name="symptoms" value="{{ item.tag }}">+ {{ item.label }}</button>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </li>
   {% endfor %}
 </ol>
@@ -45,7 +57,7 @@
     <dt>Symptoms</dt>
     <dd>{% for tag in form.symptoms if tag in symptom_labels %}{{ symptom_labels[tag] }}{{ ", " if not loop.last }}{% endfor %}</dd>
     {% if form.description %}<dt>In your words</dt><dd>{{ form.description }}</dd>{% endif %}
-    {% if form.duration_days is not none %}<dt>Since</dt><dd>{{ form.duration_days }} day{{ "" if form.duration_days == 1 else "s" }}</dd>{% endif %}
+    {% if form.duration_days is not none %}<dt>Since</dt><dd>{% if form.duration_days == 14 %}2 weeks or more{% else %}{{ form.duration_days }} day{{ "" if form.duration_days == 1 else "s" }}{% endif %}</dd>{% endif %}
     {% if form.severity %}<dt>How bad</dt><dd>{{ form.severity|title }}</dd>{% endif %}
   </dl>
 </section>

@@ -45,6 +45,15 @@ def _validate(request: Request, raw: dict):
         return None, _form_page(request, 422, form=kept, error=INVALID_INPUT)
 
 
+def _error_page(request: Request, form: FormInput, exc: prediction.PredictionError, urgent, crisis):
+    # Under the crisis message, "try words like fever" reads as brushing the patient off.
+    hidden = crisis and isinstance(exc, prediction.UnrecognisedError)
+    return _form_page(
+        request, exc.status, form=form, urgent=urgent, crisis=crisis,
+        error=None if hidden else exc.message, hint=None if hidden else exc.hint,
+    )
+
+
 def _results(request: Request, form: FormInput, predictor):
     try:
         described, denied = extract(form.description)
@@ -53,9 +62,7 @@ def _results(request: Request, form: FormInput, predictor):
         crisis = is_crisis(form.description)
         result = prediction.predict(form, predictor, excluded=denied)
     except prediction.PredictionError as exc:
-        return _form_page(
-            request, exc.status, form=form, error=exc.message, hint=exc.hint, urgent=urgent, crisis=crisis
-        )
+        return _error_page(request, form, exc, urgent, crisis)
     context = {"form": form, "result": result, "low_confidence_message": messages.LOW_CONFIDENCE, "urgent": urgent, "crisis": crisis}
     return templates.TemplateResponse(request, "results.html", context)
 
@@ -77,10 +84,7 @@ def confirm_page(request: Request, raw: dict = Depends(posted_form), predictor=D
     try:
         found = prediction.read_description(form.description, form.symptoms)
     except prediction.PredictionError as exc:
-        return _form_page(
-            request, exc.status, form=form, error=exc.message, hint=exc.hint,
-            urgent=exc.urgent, crisis=exc.crisis,
-        )
+        return _error_page(request, form, exc, exc.urgent, exc.crisis)
     merged = dict.fromkeys([*form.symptoms, *(t.tag for t in found.detected)])
     return _form_page(
         request,

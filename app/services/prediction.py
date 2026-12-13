@@ -2,7 +2,7 @@ from app import messages
 from app.model_store import ModelUnavailableError
 from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
 from app.services import monitoring
-from app.services.safety import is_crisis, urgent_reasons
+from app.services.safety import doctor_advice, is_crisis, urgent_reasons
 from app.services.semantic import get_matcher
 from app.services.tagging import SYMPTOMS, extract
 
@@ -73,12 +73,17 @@ def predict(request: PredictRequest, predictor, excluded: list[str] | None = Non
         raise UnavailableError(urgent_reasons(symptoms, request.severity))
     low = len(symptoms) < MIN_CONFIDENT_SYMPTOMS or conditions[0].confidence < predictor.low_confidence_threshold
     follow_ups = _tags(predictor.follow_ups(conditions, symptoms | set(excluded or []))) if low else []
+    # Never offer the same symptom in both the follow-up question and a condition's list.
+    known = symptoms | set(excluded or []) | {tag.tag for tag in follow_ups}
+    for condition in conditions:
+        condition.also_common = _tags(predictor.typical(condition.id, known))
     monitoring.count("predictions")
     if low:
         monitoring.count("low_confidence")
     return PredictResponse(
         conditions=conditions,
         urgent=urgent_reasons(symptoms, request.severity),
+        advice=doctor_advice(symptoms, request.duration_days),
         low_confidence=low,
         follow_ups=follow_ups,
         model_version=predictor.version,
