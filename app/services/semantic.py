@@ -12,6 +12,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from app.services.safety import phrase_reasons
 from app.services.tagging import _CLAUSE_BREAKS, _NEGATORS, VOCABULARY, _normalise, extract
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
@@ -31,7 +32,8 @@ def candidate_parts(text: str) -> list[str]:
             continue
         for piece in re.split(r"\band\b", clause):
             words = [w for w in re.findall(r"[a-z0-9]+", piece) if w not in _FILLERS]
-            if len(words) >= 2 and not any(extract(piece)):
+            # Emergency wording gets its warning, never a guessed everyday symptom.
+            if len(words) >= 2 and not any(extract(piece)) and not phrase_reasons(piece):
                 parts.append(" ".join(words))
     return parts
 

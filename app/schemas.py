@@ -39,12 +39,14 @@ class ConditionScore(BaseModel):
     label: str
     confidence: float = Field(ge=0, le=1)
     matched_symptoms: list[str]
+    also_common: list[Tag] = Field(default_factory=list)  # typical of it, and not mentioned
 
 
 class PredictResponse(BaseModel):
     conditions: list[ConditionScore]
     urgent: list[str] = Field(default_factory=list)
     crisis: bool = False
+    advice: list[str] = Field(default_factory=list)
     low_confidence: bool = False
     follow_ups: list[Tag] = Field(default_factory=list)
     model_version: str

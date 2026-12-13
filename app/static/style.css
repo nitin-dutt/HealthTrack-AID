@@ -92,6 +92,8 @@ legend { font-weight: 600; padding: 0; margin-bottom: .5rem; }
 .results li.top { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .results strong { font-size: 1.375em; line-height: 1.25; }
 .results p { margin: .25rem 0 0; }
+.also { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.also p { color: var(--muted, #55676f); margin-bottom: .5rem; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .75rem; }
 .match { color: var(--muted); font-size: .875em; }
 .top .match { color: var(--accent); font-weight: 600; }

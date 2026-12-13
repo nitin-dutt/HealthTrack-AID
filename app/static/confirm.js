@@ -104,6 +104,7 @@
       const body = await response.json();
       if (response.ok) confirmSymptoms(body);
       else if (body.code === "unrecognised" && chosen) confirmSymptoms({ ...body, detected: [], guessed: [], negated: [] });
+      else if (body.code === "unrecognised" && body.crisis) show(...alarms(body));  // no generic error under it
       else if (body.message) {
         show(...alarms(body), banner("error", body.message, body.hint ? [paragraph(body.hint)] : []));
       }

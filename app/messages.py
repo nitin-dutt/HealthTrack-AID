@@ -17,6 +17,12 @@ MODEL_DOWN = (
     "We can't give suggestions right now. Please try again later, "
     "or see a doctor if you feel unwell."
 )
+# India's TB programme (NTEP) investigates a cough or fever of two weeks or more:
+# https://tbcindia.mohfw.gov.in/wp-content/uploads/2023/05/NTEPTrainingModules1to4.pdf
+TB_ADVICE = (
+    "A cough or fever lasting 2 weeks or more should be checked for tuberculosis (TB). "
+    "Please see a doctor and ask about a TB test."
+)
 INVALID_REQUEST = "The request is not valid"
 RETRY_HINT = "Your symptoms are kept. Please try again."
 DISCLAIMER = (
