@@ -4,7 +4,6 @@ from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
 from app.services.safety import urgent_reasons
 from app.services.tagging import SYMPTOMS, extract
 
-
 # With fewer symptoms than this, results are marked as low confidence.
 MIN_CONFIDENT_SYMPTOMS = 3
 

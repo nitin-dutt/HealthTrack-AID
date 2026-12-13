@@ -17,6 +17,13 @@ uvicorn app.main:app
 
 Open http://127.0.0.1:8000. API documentation is at `/docs`.
 
+Or run it with Docker:
+
+```bash
+docker build -t healthtrack .
+docker run -p 8000:8000 healthtrack
+```
+
 ## What it does
 
 - You can search for symptoms, click common ones, or describe how you feel in your own words. The app leaves out negations like "no fever", "no cold" .
@@ -55,6 +62,8 @@ To run the tests:
 pip install -r requirements-dev.txt
 pytest
 ```
+
+GitHub Actions runs lint and the tests on every push, then builds the Docker image and sends it a test request. The tests include the model's quality gate and its file hash.
 
 ## How it works
 

@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!app/**
+!data/mappings/**
+!models/**
+**/__pycache__
