@@ -1,99 +1,169 @@
 # HealthTrack Symptom Checker
 
-A web app where patients enter their symptoms before a doctor's visit and see three possible conditions, each with a model confidence score.
+<p align="center">
+  <strong>Tell it how you feel. Walk into the clinic prepared.</strong><br>
+  A web app that turns a patient's symptoms into likely conditions, confidence scores and a one-page summary for the doctor.
+</p>
 
-**This is an educational prototype, not a diagnostic tool.**
+<p align="center">
+  <a href="https://github.com/nitin-dutt/HealthTrack-AID/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nitin-dutt/HealthTrack-AID/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-Model-F7931E?style=flat-square&logo=scikitlearn&logoColor=white">
+  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-Text_matching-FFD21E?style=flat-square&logo=huggingface&logoColor=black">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white">
+</p>
 
-## Run it
+> This is an educational prototype built for the HealthTrack AI brief. It is not a diagnostic tool.
 
-You need Python 3.11. The trained model is in the repository, so there is nothing to download first.
+## Overview
+
+People often reach a doctor unsure how to describe what they feel. HealthTrack lets a patient pick symptoms or type them in everyday words, shows three possible conditions with model confidence, asks a follow-up question when it isn't sure, and produces a summary they can take to the appointment. It is meant for any patient, and it is plain enough for someone who is not comfortable with technology.
+
+## Features
+
+### 1. Symptom input
+- Search, quick-add buttons or a full list of over 100 symptoms. Chosen ones sit in the search box and can be removed with one tap.
+- Free text in everyday language. "Loose motions" is read as diarrhoea, and "no fever" is left out.
+- A local Hugging Face model guesses wording the list does not know. The patient confirms every guess.
+- Submitting nothing shows "Please enter at least one symptom".
+
+### 2. Predictions
+- Three conditions out of 30, chosen to include illnesses common in India, each with a confidence score and the symptoms that support it.
+- With little to go on, the result is marked low confidence and offers one-tap follow-up symptoms.
+- If nothing can be predicted, it shows "Unable to predict conditions at this time" with a hint.
+
+### 3. Safety
+- Emergency symptoms such as chest pain, coughing up blood, seizure or slurred speech bring up a warning to see a doctor.
+- Words about self-harm show the Tele-MANAS helpline (14416).
+- These are fixed rules that work even when the model cannot.
+
+### 4. Summary and ease of use
+- "Print or save this page" gives a one-page summary with symptoms, duration and severity.
+- Three text sizes, and layouts for both laptop and phone.
+- No accounts, no database, and no health data stored.
+
+## How to use it
+
+1. Open http://127.0.0.1:8000.
+2. Pick your symptoms, search for them, or describe how you feel in your own words.
+3. If you like, say since when you are suffering and how bad it is, then press **Show results**.
+4. If you typed in your own words, check the symptoms it found, then press **Yes, show results**.
+5. Read the three possible conditions. Tap a suggested symptom to narrow them down.
+6. Press **Print or save this page** and take the summary to your doctor.
+
+## Example
+
+**Input: fever and chills.** The same request through the API is `POST /api/v1/predict` with `{"symptoms": ["fever", "chills"]}`.
+
+**Output:** malaria 39%, viral fever 17% and common cold 13%. The result is marked low confidence and suggests symptoms to add.
+
+![Results for fever and chills: three conditions, a low confidence note and follow-up symptoms](docs/images/example-fever-chills.png)
+
+**After one tap on "Sweating",** malaria rises above 99%.
+
+![Results for fever, chills and sweating: malaria is a strong match](docs/images/example-fever-chills-sweating.png)
+
+## Technology stack
+
+![The technologies used in each layer](docs/images/technology-stack.png)
+
+<details>
+<summary>Table as text</summary>
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python 3.11, FastAPI, Pydantic v2 |
+| Frontend | Jinja2 templates, plain JavaScript and CSS |
+| Model | scikit-learn (Bernoulli Naive Bayes), pandas, NumPy |
+| Text matching | Alias list, `all-MiniLM-L6-v2` through sentence-transformers |
+| Experiment tracking | MLflow (local) |
+| Quality | pytest, ruff, GitHub Actions |
+| Deployment | Docker |
+
+</details>
+
+## Architecture
+
+![Offline model pipeline and the app's request flow](docs/images/architecture.png)
+
+- **Two halves.** An offline pipeline builds the model. The app only loads it, once, at startup.
+- **Thin routes.** Routes handle requests, services hold the logic, and schemas validate what comes in and goes out.
+- **Checked model file.** Loading a model file can run code, so its hash is verified first.
+- **Safety kept separate.** Urgent rules never depend on model scores.
+
+## Project structure
+
+```text
+HealthTrack-AID/
+├── app/
+│   ├── main.py              app setup and error handling
+│   ├── model_store.py       loads the model, ranks conditions, picks follow-ups
+│   ├── schemas.py           request and response models
+│   ├── messages.py          user-facing messages
+│   ├── routes/              pages and JSON API
+│   ├── services/            prediction, symptom tagging, text matching, safety
+│   └── templates/, static/  pages, styles, scripts, fonts
+├── ml/                      download, clean, generate, split, eda, train, evaluate
+├── config/                  pipeline settings and pinned data sources
+├── data/mappings/           symptom wordings, column mapping, conditions
+├── models/                  trained model and its metadata
+├── reports/                 cleaning, analysis, model selection, evaluation
+├── tests/
+├── Dockerfile
+├── run.py                   one-command setup and start
+└── requirements*.txt
+```
+
+## Getting started
+
+You need Python 3.11 and Git. The trained model is included, so no data download is needed.
+
+**Quick start: one command**
+
+```bash
+git clone https://github.com/nitin-dutt/HealthTrack-AID.git
+cd HealthTrack-AID
+python run.py
+```
+
+`run.py` creates a virtual environment, installs everything, downloads the text-matching model once (90 MB) and starts the app. Open http://127.0.0.1:8000. API documentation is at http://127.0.0.1:8000/docs.
+
+The first run takes a few minutes because it installs PyTorch. `python run.py --test` runs the tests, and `--no-hf` gives a much smaller install without the model.
+
+**Or step by step**
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-pip install -r requirements-hf.txt
-python -m ml.fetch_embedder     # one-time download of a 90 MB language model
+pip install -r requirements.txt -r requirements-hf.txt
+python -m ml.fetch_embedder
 uvicorn app.main:app
 ```
 
-Open http://127.0.0.1:8000. API documentation is at `/docs`.
-
-Or run it with Docker:
+**Or use Docker**
 
 ```bash
 docker build -t healthtrack .
 docker run -p 8000:8000 healthtrack
 ```
 
-A small local Hugging Face model (`all-MiniLM-L6-v2`) guesses symptoms from wording the alias list does not know. Guesses are labelled on screen, the patient checks them before they are used, and clauses with "no" or "not" are never guessed. The app also runs without it: skip the two extra commands, or set `HEALTHTRACK_HF=0`. For a 590 MB image instead of 2.3 GB, build with `--build-arg HF=0`.
+The image includes the text-matching model, so it is about 2.3 GB. `--build-arg HF=0` builds a 590 MB image without it.
 
-## What it does
-
-- You can search for symptoms, click common ones, or describe how you feel in your own words. The app leaves out negations like "no fever", "no cold" .
-- Results show three conditions with their confidence scores and the symptoms that match.
-- If you give fewer than three symptoms, or the model is unsure, the app says so and offers follow-up symptoms you can add with one click.
-- Urgent symptoms bring up a warning to see a doctor promptly, whatever the model predicts.
-- "Save as PDF / Print" makes a one-page summary to take to the appointment. The app stores nothing.
-
-## Example
-
-Entering fever and chills gives three conditions, marks the result as low confidence and offers follow-up symptoms.
-
-<!-- TODO after frontend cleanup: ![Results page for fever and chills](docs/images/example-result.png) -->
-
-The same prediction is available from the API: `POST /api/v1/predict` with `{"symptoms": ["fever", "chills"]}`.
-
-## Requirements
-
-![Each requirement and the test that checks it](docs/images/requirements.png)
-
-<details>
-<summary>Table as text</summary>
-
-| Requirement | Test |
-|---|---|
-| Empty form shows "Please enter at least one symptom" | `test_empty_submission_shows_required_message` |
-| Model returns conditions with confidence scores | `test_api_predict_returns_conditions_with_confidence` |
-| Results show at least three conditions and can be saved | `test_results_show_at_least_three_conditions`, `test_results_page_has_print_button` |
-| Shows "Unable to predict conditions at this time" when it cannot predict | `test_unrecognised_text_shows_required_message`, `test_model_failure_shows_required_message` |
-
-</details>
-
-To run the tests:
+## Running tests
 
 ```bash
 pip install -r requirements-dev.txt
 pytest
 ```
 
-GitHub Actions runs lint and the tests on every push, then builds the Docker image and sends it a test request. The tests include the model's quality gate and its file hash.
+Over 500 tests cover validation, predictions, error messages, the text matcher, safety rules, the data pipeline and the model file. GitHub Actions runs lint and tests on every push, then builds the Docker image and sends it a test request.
 
-## How it works
+## Results and model comparison
 
-![Offline model pipeline and the app's request flow](docs/images/architecture.png)
+### Choosing the model
 
-Routes handle requests and services hold the logic. At startup the app checks the model file's hash, then loads the model once.
-
-## Data
-
-The starting point is [Disease-Symptom-Extensive-Clean](https://huggingface.co/datasets/dhivyeshrk/Disease-Symptom-Extensive-Clean) (MIT licence), pinned by revision and hash. Its original source is not documented.
-
-The app covers 30 conditions, chosen to include illnesses common in India. 15 come from the dataset. The other 15, such as dengue and typhoid, have too few rows there or none, so their rows are generated from symptom lists on WHO, NHS and MedlinePlus pages. The generation weights are estimates, not medical statistics.
-
-Cleaning maps 377 columns to 103 symptoms, removes duplicates after the mapping, and caps the rows per condition ([cleaning report](reports/cleaning.md), [analysis](reports/eda.md)). There are 7,959 training rows and 1,990 test rows, and no symptom pattern appears in both.
-
-To rebuild from the raw data:
-
-```bash
-pip install -r requirements-ml.txt
-python -m ml.download && python -m ml.clean && python -m ml.generate && python -m ml.split
-python -m ml.train && python -m ml.evaluate && python -m ml.external_check
-```
-
-## Model
-
-I compared Bernoulli Naive Bayes with logistic regression, random forest and a baseline, using 5-fold grouped cross-validation. Top-3 accuracy could not separate the best two (both 0.994), so I also tested each model with only two symptoms per case, which is closer to what patients type.
+Naive Bayes, logistic regression, random forest and a baseline were compared with 5-fold grouped cross-validation. Top-3 accuracy could not separate the best two (both 0.994), so each was also tested with only two symptoms per case, which is closer to what patients type.
 
 ![Model comparison with two symptoms: Naive Bayes scores best](docs/images/model-comparison.png)
 
@@ -108,9 +178,9 @@ I compared Bernoulli Naive Bayes with logistic regression, random forest and a b
 
 </details>
 
-Naive Bayes did best here and is also the simplest and smallest. Extra calibration made it worse, so the model is used as trained ([model selection](reports/model_selection.md)).
+Naive Bayes did best and is also the simplest and smallest. Extra calibration made it worse, so none is applied ([model selection](reports/model_selection.md)).
 
-## Results
+### Results
 
 ![Test set results with all symptoms and with two symptoms](docs/images/test-results.png)
 
@@ -126,9 +196,48 @@ Naive Bayes did best here and is also the simplest and smallest. Extra calibrati
 
 Macro F1 is 0.935 and calibration error is 0.007. The evaluation fails if scores cross set thresholds ([evaluation](reports/evaluation.md)).
 
-I also checked the model on 573 sentences I did not write. The right condition was in the top three 52% of the time with the alias list alone, and 74% with Hugging Face matching, if every guess is accepted ([report](reports/external_check.md)). The matching threshold was set on separate phrases ([tuning](reports/semantic_tuning.md)), never on these sentences. About 1 guess in 9 named the wrong symptom on those phrases.
+**On sentences from outside the project**, the right condition was in the top three 74% of the time with text matching (52% without), assuming every guess is accepted ([report](reports/external_check.md)). This is the more realistic number. The matching threshold was set on separate phrases ([tuning](reports/semantic_tuning.md)), never on these sentences.
 
-## Key decisions
+### Data behind these results
+
+The starting point is [Disease-Symptom-Extensive-Clean](https://huggingface.co/datasets/dhivyeshrk/Disease-Symptom-Extensive-Clean) (MIT licence), pinned by revision and hash. Its original source is not documented.
+
+Of the 30 conditions, 15 come from the dataset. The other 15, such as dengue and typhoid, have too few rows there or none, so their rows are generated from symptom lists on WHO, NHS and MedlinePlus pages. The generation weights are estimates, not medical statistics.
+
+Cleaning maps 377 columns to about 100 symptoms, removes duplicates after the mapping and caps the rows per condition ([cleaning report](reports/cleaning.md), [analysis](reports/eda.md)). There are 7,959 training rows and 1,990 test rows, and no symptom pattern appears in both.
+
+```bash
+pip install -r requirements-ml.txt
+python -m ml.download && python -m ml.clean && python -m ml.generate && python -m ml.split
+python -m ml.train && python -m ml.evaluate && python -m ml.external_check
+```
+
+## Monitoring
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /health` | Whether the model is loaded and its version. 503 if it is not, which marks the Docker container unhealthy |
+| `GET /metrics` | Counts of requests, errors, predictions, low-confidence results and unrecognised input |
+
+The counts are held in memory and never include what a patient typed.
+
+## Requirement coverage
+
+![Each requirement and the test that checks it](docs/images/requirements.png)
+
+<details>
+<summary>Table as text</summary>
+
+| Requirement | Test |
+|---|---|
+| Empty form shows "Please enter at least one symptom" | `test_empty_submission_shows_required_message` |
+| Model returns conditions with confidence scores | `test_api_predict_returns_conditions_with_confidence` |
+| Results show at least three conditions and can be saved | `test_results_show_at_least_three_conditions`, `test_results_page_has_print_button` |
+| Shows "Unable to predict conditions at this time" when it cannot predict | `test_unrecognised_text_shows_required_message`, `test_model_failure_shows_required_message` |
+
+</details>
+
+## Design decisions and trade-offs
 
 ![Key decisions and the reason for each](docs/images/key-decisions.png)
 
@@ -145,20 +254,52 @@ I also checked the model on 573 sentences I did not write. The right condition w
 
 </details>
 
-## Limitations
+## Privacy, security and limitations
 
-- Test scores show how well the model recovers patterns in this data. They do not show medical accuracy, and wording the model has not seen scores much lower.
-- About 37% of rows are generated, and results on them are weaker with two symptoms.
-- With two symptoms, the model often misses malaria.
-- The model ignores age, sex, duration and how common an illness is, so it can rank a rare illness high.
-- The app only understands simple negation.
+- Nothing a patient types is stored or logged, and nothing is sent to outside services. The browser only remembers the chosen text size.
+- Inputs are validated and length-limited, and page output is escaped. There is no login, since there are no accounts or records.
+- Test scores show how well the model learned this data, not medical accuracy.
+- About 37% of rows are generated, and results on them are weaker with two symptoms. With two symptoms, malaria is often missed.
+- The model ignores age, sex, duration and how common an illness is, so it can rank a rare illness high. Fever with cough is an example.
+- Text matching can guess the wrong symptom, and it only understands simple negation.
+- Urgent and self-harm warnings come from a fixed list of phrases, so other wording can slip past.
 
-Next I would get clinically reviewed data, recognise more everyday wording, and add age and sex as inputs.
+## Future improvements
+
+- Clinically reviewed data, with age and sex as inputs.
+- Realistic condition frequencies, so common illnesses rank higher.
+- Wider everyday wording, including Indian languages.
+- Automated browser tests for the in-page behaviour.
 
 ## AI usage
 
-I used Claude Code (Anthropic) for research on datasets, design discussion, application and pipeline code, tests, and drafting this README.
+AI tools were used as development assistants in building HealthTrack. They supported research and implementation, while the problem framing, architecture, design decisions, testing on the running app and final verification were handled by me.
 
-I set the direction and made the design decisions, including the symptom search, follow-up questions, the added metrics and the conditions to cover. I ran the pipeline, tried the app, reviewed results (for example catching a "100%" confidence display) and made every commit.
+### Tools used
 
-<!-- Add anything else you checked or changed yourself. -->
+![The AI tools used and how](docs/images/ai-tools.png)
+
+<details>
+<summary>Table as text</summary>
+
+| Tool | How it was used |
+|---|---|
+| Claude Code | Research on datasets and methods, discussing architectural choices, writing the application, pipeline and tests, debugging, and drafting the symptom wordings, data mappings, generation weights, tuning phrases and documentation |
+
+</details>
+
+### Verification and responsibility
+
+- Set the direction for data, features and design, and made the final decision on each.
+- Ran the data pipeline and tried the application throughout.
+- Caught a "100%" confidence display and had it changed to ">99%".
+- Questioned an odd ranking for fever with cough, which led to testing the models with only two symptoms.
+- Had warnings added for emergency phrases that were slipping through.
+- Reworked the symptom box, text sizes and confirmation step after using them.
+- Checked that lint, tests and the image build passed on GitHub before merging.
+
+AI suggestions were treated as proposals to question, not answers to accept.
+
+## Author
+
+**Majji Nitin Dutt** · [@nitin-dutt](https://github.com/nitin-dutt)
