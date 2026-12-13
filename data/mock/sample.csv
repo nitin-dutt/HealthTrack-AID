@@ -1,0 +1,31 @@
+condition,symptoms,source
+Common cold,"Fever, Chills, Headache, Ear pain, Cough, Vomiting",dataset
+Flu,"Chills, Body ache, Headache, Sore throat, Nausea, Diarrhoea",dataset
+Asthma,"Cough, Cough with phlegm, Blocked nose, Breathlessness, Chest tightness, Allergic reaction",dataset
+Allergic rhinitis (hay fever),"Headache, Watery eyes, Ear pain, Cough, Runny nose, Allergic reaction",dataset
+Gastroenteritis,"Fever, Headache, Nausea, Vomiting, Diarrhoea, Stomach pain",dataset
+Acidity (GERD),"Cough, Difficulty swallowing, Chest tightness, Chest pain, Stomach pain, Heartburn or acidity",dataset
+Urinary tract infection,"Back pain, Stomach pain, Painful urination, Pelvic pain, Side or flank pain, Difficulty passing urine",dataset
+Anaemia,"Tiredness, Weakness, Dizziness, Heartburn or acidity, Blood in stool, Irregular periods",dataset
+Migraine,"Tiredness, Headache, Sensitivity to light, Blurred vision, Nausea, Vomiting",generated
+Conjunctivitis,"Fever, Itchy eyes, Watery eyes, Eye pain, Cough, Swollen eye or eyelid",dataset
+Fungal skin infection,"Skin rash, Itching, Skin sores or patches, Pimples or acne, Scalp itching or flaking, Hair loss or thinning",dataset
+Scabies,"Fever, Skin rash, Itching, Dry or flaky skin, Skin sores or patches, Pimples or acne",generated
+Sinusitis,"Headache, Ear pain, Cough, Sore throat, Blocked nose, Face or sinus pain",dataset
+Tonsillitis,"Fever, Headache, Sore throat, Swollen tonsils, Difficulty swallowing, Swollen glands",generated
+Ear infection,"Fever, Ear pain, Reduced hearing, Runny nose, Blocked nose, Fluid or redness in ear",dataset
+Osteoarthritis,"Weakness, Body ache, Back pain, Hip pain, Arm or elbow pain, Foot or ankle pain",dataset
+Sprain or strain,"Back pain, Lower back pain, Headache, Shoulder pain, Hand or wrist pain, Foot or ankle pain",dataset
+Period pain,"Stomach pain, Period pain, Heavy periods, Vaginal discharge, Vaginal itching, Irregular periods",dataset
+Viral fever,"Fever, Chills, Tiredness, Body ache, Headache, Cough",generated
+Dengue,"Fever, Tiredness, Weakness, Body ache, Headache, Eye pain",generated
+Malaria,"Fever, Chills, Sweating, Tiredness, Body ache, Headache",generated
+Typhoid,"Fever, Tiredness, Weakness, Headache, Stomach pain, Loss of appetite",generated
+Chikungunya,"Fever, Tiredness, Body ache, Joint pain, Joint swelling, Joint stiffness",generated
+Tuberculosis,"Fever, Night sweats, Cough, Cough with phlegm, Loss of appetite, Weight loss",generated
+Food poisoning,"Fever, Weakness, Nausea, Vomiting, Diarrhoea, Stomach pain",generated
+Jaundice (hepatitis A),"Fever, Tiredness, Nausea, Stomach pain, Dark or smelly urine, Yellow skin or eyes",generated
+Type 2 diabetes,"Tiredness, Weakness, Blurred vision, Weight loss, Excessive thirst, Frequent urination",generated
+Vertigo,"Headache, Dizziness, Room spinning (vertigo), Blurred vision, Nausea, Vomiting",generated
+Chickenpox,"Fever, Body ache, Loss of appetite, Skin rash, Itching, Skin sores or patches",generated
+Hypothyroidism,"Tiredness, Weakness, Constipation, Weight gain, Dry or flaky skin, Feeling unusually cold",generated
