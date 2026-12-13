@@ -1,0 +1,68 @@
+# Phrases used only to choose the similarity threshold. Written for this purpose, avoiding
+# the alias list's wording. Not taken from the outside-check dataset.
+positive:
+  - [i am burning up, fever]
+  - [my body feels hot, fever]
+  - [completely drained of energy, fatigue]
+  - [worn out all day, fatigue]
+  - [shaking with cold, chills]
+  - [my skull is throbbing, headache]
+  - [pounding pain in the forehead, headache]
+  - [the world keeps spinning, vertigo]
+  - [about to lose my balance, dizziness]
+  - [keep hacking all night, cough]
+  - [scratchy painful throat, sore_throat]
+  - [nose keeps dripping, runny_nose]
+  - [nostrils are clogged, blocked_nose]
+  - [struggling to get air, breathlessness]
+  - [whistling sound when breathing out, wheezing]
+  - [heart is thumping fast, palpitations]
+  - [feel sick in the stomach, nausea]
+  - [brought up my dinner, vomiting]
+  - [running to the toilet with liquid poop, diarrhoea]
+  - [unable to poop for days, constipation]
+  - [belly hurts badly, abdominal_pain]
+  - [burning sensation rising up the chest after meals, heartburn]
+  - [food does not interest me, appetite_loss]
+  - [clothes are getting loose as i shed kilos, weight_loss]
+  - [always thirsty for water, excessive_thirst]
+  - [visiting the bathroom to pee constantly, frequent_urination]
+  - [stinging when i urinate, painful_urination]
+  - [whites of eyes turned yellow, yellow_skin]
+  - [red blotches all over the skin, skin_rash]
+  - [cannot stop scratching myself, itching]
+  - [eyes are sore and red, eye_redness]
+  - [sharp ache inside the ear, ear_pain]
+  - [everything sounds muffled, reduced_hearing]
+  - [knees hurt when climbing stairs, knee_pain]
+  - [spine aches near the waist, low_back_pain]
+  - [sweating through the sheets at night, night_sweats]
+  - [bright lights hurt, light_sensitivity]
+  - [dandruff and flaking head, scalp_problem]
+  - [losing clumps of hair, hair_loss]
+  - [zits on face, pimples]
+negative:
+  - i went to the office yesterday
+  - this started three days ago
+  - i want to see a doctor
+  - my sister told me to check
+  - it gets worse in the evening
+  - i took a tablet this morning
+  - i work as a teacher
+  - we travelled by train last week
+  - please help me understand
+  - i am thirty years old
+  - i drink two cups of tea
+  - my appointment is on monday
+  - i play cricket on weekends
+  - the weather has been humid
+  - i had dinner at a wedding
+  - i am worried about it
+  - nothing seems to work
+  - it comes and goes
+  - for the past two weeks
+  - i live in hyderabad
+  - my family is fine
+  - i sleep at eleven
+  - i have an exam tomorrow
+  - can you tell me what this is

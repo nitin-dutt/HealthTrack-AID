@@ -2,6 +2,7 @@ from app import messages
 from app.model_store import ModelUnavailableError
 from app.schemas import ExtractResponse, PredictRequest, PredictResponse, Tag
 from app.services.safety import urgent_reasons
+from app.services.semantic import get_matcher
 from app.services.tagging import SYMPTOMS, extract
 
 # With fewer symptoms than this, results are marked as low confidence.
@@ -36,9 +37,12 @@ def read_description(text: str, selected: list[str]) -> ExtractResponse:
     if not text.strip() and not selected:
         raise NoSymptomsError
     detected, negated = extract(text)
+    matcher = get_matcher()
+    guessed = matcher.suggest(text, exclude={*detected, *negated, *selected}) if matcher else []
+    detected = detected + guessed
     if not detected and not any(s in SYMPTOMS for s in selected):
         raise UnrecognisedError
-    return ExtractResponse(detected=_tags(detected), negated=_tags(negated))
+    return ExtractResponse(detected=_tags(detected), negated=_tags(negated), guessed=_tags(guessed))
 
 
 def predict(request: PredictRequest, predictor, excluded: list[str] | None = None) -> PredictResponse:
