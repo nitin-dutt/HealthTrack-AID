@@ -1,5 +1,5 @@
 from ml.common import load_config
-from ml.evaluate import gate_failures
+from ml.evaluation.evaluate import gate_failures
 
 GOOD = {"top3_accuracy": 0.99, "top3_two_symptoms": 0.88, "macro_f1": 0.93, "ece": 0.01}
 

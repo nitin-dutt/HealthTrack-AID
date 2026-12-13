@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 from app import messages
 from app.services.tagging import COMMON, SYMPTOMS, VOCABULARY
 
-templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+templates = Jinja2Templates(directory=Path(__file__).parent / "frontend" / "templates")
 def percent(score: float) -> str:
     """Never display certainty: the model cannot be 100% or 0% sure of an illness."""
     if score > 0.99:

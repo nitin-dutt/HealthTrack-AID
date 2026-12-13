@@ -1,6 +1,6 @@
 import pandas as pd
 
-from ml.eda import describe
+from ml.preprocessing.eda import describe
 
 
 def test_analysis_reports_every_condition_and_its_source():
