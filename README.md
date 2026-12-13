@@ -165,38 +165,61 @@ Over 500 tests cover validation, predictions, error messages, the text matcher, 
 
 Naive Bayes, logistic regression, random forest and a baseline were compared with 5-fold grouped cross-validation. Top-3 accuracy could not separate the best two (both 0.994), so each was also tested with only two symptoms per case, which is closer to what patients type.
 
-![Model comparison with two symptoms: Naive Bayes scores best](docs/images/model-comparison.png)
+![Model comparison on six measures: Naive Bayes scores best](docs/images/model-comparison.png)
 
 <details>
 <summary>Table as text</summary>
 
-| With two symptoms | Top-3 | Log loss |
-|---|---|---|
-| Naive Bayes | 0.881 | 0.87 |
-| Logistic regression | 0.860 | 1.22 |
-| Random forest | 0.846 | 1.36 |
+| Model (best setting) | Top-3, all symptoms | Top-3, 2 symptoms | MRR, 2 symptoms | Log loss, 2 symptoms | Macro F1 | Calibration error |
+|---|---|---|---|---|---|---|
+| Naive Bayes (selected) | 0.994 | 0.881 | 0.775 | 0.87 | 0.933 | 0.002 |
+| Logistic regression | 0.993 | 0.860 | 0.759 | 1.10 | 0.930 | 0.024 |
+| Random forest | 0.990 | 0.846 | 0.741 | 1.36 | 0.917 | 0.244 |
+| Baseline (most common) | 0.151 | 0.151 | 0.175 | 3.33 | 0.003 | - |
 
 </details>
 
-Naive Bayes did best and is also the simplest and smallest. Extra calibration made it worse, so none is applied ([model selection](reports/model_selection.md)).
+MRR (mean reciprocal rank) shows how high the right condition is ranked. Log loss penalises confident wrong answers, and calibration error shows how far the confidence scores can be trusted. Naive Bayes did best on all of them and is also the simplest and smallest. Extra calibration made it worse, so none is applied ([model selection](reports/model_selection.md)).
 
 ### Results
 
-![Test set results with all symptoms and with two symptoms](docs/images/test-results.png)
+![Test set results overall and by data source](docs/images/test-results.png)
 
 <details>
 <summary>Table as text</summary>
 
-| Test set | All symptoms | Two symptoms |
-|---|---|---|
-| Top-3 accuracy | 0.994 | 0.876 |
-| Mean reciprocal rank | 0.964 | 0.767 |
+| Test set, 1,990 rows | All rows | Dataset conditions | Generated conditions |
+|---|---|---|---|
+| Top-1 accuracy | 0.936 | 0.942 | 0.925 |
+| Top-3 accuracy | 0.994 | 0.994 | 0.993 |
+| Top-3 accuracy, 2 symptoms | 0.876 | 0.913 | 0.813 |
+| Mean reciprocal rank | 0.964 | 0.967 | 0.958 |
+| Mean reciprocal rank, 2 symptoms | 0.767 | 0.811 | 0.693 |
+| Log loss, 2 symptoms | 0.92 | 0.66 | 1.36 |
+| Macro F1 | 0.935 | 0.952 | 0.940 |
+| Calibration error | 0.007 | 0.010 | 0.014 |
 
 </details>
 
-Macro F1 is 0.935 and calibration error is 0.007. The evaluation fails if scores cross set thresholds ([evaluation](reports/evaluation.md)).
+Results on generated conditions are weaker when only two symptoms are given. The evaluation fails if scores cross set thresholds ([evaluation](reports/evaluation.md)).
 
-**On sentences from outside the project**, the right condition was in the top three 74% of the time with text matching (52% without), assuming every guess is accepted ([report](reports/external_check.md)). This is the more realistic number. The matching threshold was set on separate phrases ([tuning](reports/semantic_tuning.md)), never on these sentences.
+### Before and after Hugging Face matching
+
+![Outside check before and after Hugging Face matching: top three rises from 52% to 74%](docs/images/hugging-face.png)
+
+<details>
+<summary>Table as text</summary>
+
+| On 573 outside sentences | Alias list only | With Hugging Face |
+|---|---|---|
+| Sentences with a symptom recognised | 89.4% | 99.5% |
+| Symptoms recognised per sentence | 2.69 | 4.16 |
+| Right condition ranked first | 31.8% | 47.1% |
+| Right condition in the top three | 52.0% | 74.3% |
+
+</details>
+
+These sentences come from outside the project, so this is a more realistic number than the test set. The "with Hugging Face" results assume every guess is accepted ([report](reports/external_check.md)). The matching threshold was set on separate phrases ([tuning](reports/semantic_tuning.md)), never on these sentences.
 
 ### Data behind these results
 
