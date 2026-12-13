@@ -8,11 +8,11 @@ data/interim/
 data/processed/
 
 # private working notes
-CLAUDE.md
-plan.md
-architecture.md
-schema.md
-VIDEO_SCRIPT.md
+/CLAUDE.md
+/plan.md
+/architecture.md
+/schema.md
+/VIDEO_SCRIPT.md
 
 # intermediate output and local tool settings
 reports/combined.md

@@ -6,7 +6,7 @@ import sys
 import pandas as pd
 
 from ml.common import INTERIM, MAPPINGS, RAW, REPORTS, load_conditions, load_config, load_tags
-from ml.download import load_sources, verify
+from ml.preprocessing.download import load_sources, verify
 
 
 def read_column_map() -> dict[str, list[str]]:
@@ -83,7 +83,7 @@ def main() -> None:
     source = next(s for s in load_sources() if s["path"].startswith("extensive/"))
     path = RAW / source["path"]
     if not path.exists() or not verify(path, source):
-        sys.exit("raw file missing or changed: run `python -m ml.download`")
+        sys.exit("raw file missing or changed: run `python -m ml.preprocessing.download`")
     data, report, generated = clean(
         pd.read_csv(path), load_conditions(), read_column_map(), load_tags(), load_config()
     )

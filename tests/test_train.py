@@ -1,6 +1,6 @@
 import numpy as np
 
-from ml.train import mean_reciprocal_rank, recall_by_condition
+from ml.training.train import mean_reciprocal_rank, recall_by_condition
 
 CLASSES = np.array(["a", "b", "c"])
 # row 1: a ranked 1st, row 2: a ranked 2nd, row 3: c ranked 3rd

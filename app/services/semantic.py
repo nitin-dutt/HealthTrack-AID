@@ -17,7 +17,7 @@ from app.services.tagging import _CLAUSE_BREAKS, _NEGATORS, VOCABULARY, _normali
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
-THRESHOLD = 0.60  # chosen with ml.tune_semantic, see reports/semantic_tuning.md
+THRESHOLD = 0.60  # chosen with ml.training.tune_semantic, see reports/semantic_tuning.md
 
 _FILLERS = {"i", "ive", "im", "have", "has", "had", "been", "am", "my", "me", "really", "very", "also", "so",
             "lately", "sometimes", "a", "an", "the"}

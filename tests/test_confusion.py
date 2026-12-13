@@ -1,6 +1,6 @@
 import numpy as np
 
-from ml.confusion import heatmap_svg, shares, top_confusions
+from ml.evaluation.confusion import heatmap_svg, shares, top_confusions
 
 
 def test_confusions_are_shares_of_the_true_condition_largest_first():

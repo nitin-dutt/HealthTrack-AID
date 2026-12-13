@@ -4,11 +4,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ml.clean import clean, read_column_map
 from ml.common import load_conditions, load_config, load_tags
-from ml.download import verify
-from ml.generate import build, generate_rows
-from ml.split import split
+from ml.preprocessing.clean import clean, read_column_map
+from ml.preprocessing.download import verify
+from ml.preprocessing.generate import build, generate_rows
+from ml.preprocessing.split import split
 
 CONFIG = {"seed": 1, "min_unique_rows": 2, "rows_per_condition": 40, "rows_per_generated": 40, "noise_rate": 0.0}
 CONDITIONS = [

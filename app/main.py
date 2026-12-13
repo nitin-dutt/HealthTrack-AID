@@ -19,7 +19,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title="HealthTrack Symptom Checker")
     get_predictor()  # load once at startup, not on the first request
     get_matcher()
-    app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
+    app.mount("/static", StaticFiles(directory=Path(__file__).parent / "frontend" / "static"), name="static")
     app.include_router(pages.router)
     app.include_router(api.router)
     app.include_router(ops.router)

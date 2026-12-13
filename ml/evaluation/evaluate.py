@@ -10,7 +10,7 @@ from sklearn.metrics import f1_score, log_loss
 
 from app.model_store import MODEL_DIR, Predictor
 from ml.common import PROCESSED, REPORTS, load_config
-from ml.train import calibration_error, keep_random_symptoms, mean_reciprocal_rank, recall_by_condition
+from ml.training.train import calibration_error, keep_random_symptoms, mean_reciprocal_rank, recall_by_condition
 
 
 def score(full: np.ndarray, short: np.ndarray, classes: np.ndarray, y: np.ndarray, top_k: int) -> dict:
@@ -48,7 +48,7 @@ def main() -> None:
     metadata = predictor.metadata
     train_path = PROCESSED / "train.parquet"
     if hashlib.sha256(train_path.read_bytes()).hexdigest() != metadata["data_sha256"]:
-        sys.exit("the model was not trained on the current data: run `python -m ml.train`")
+        sys.exit("the model was not trained on the current data: run `python -m ml.training.train`")
     test = pd.read_parquet(PROCESSED / "test.parquet")
     X = test[metadata["tags"]].to_numpy(dtype="int8")
     y = test["condition"].to_numpy(dtype=object).astype(str)

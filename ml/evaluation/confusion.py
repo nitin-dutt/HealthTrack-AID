@@ -12,7 +12,7 @@ from sklearn.naive_bayes import BernoulliNB
 
 from app.model_store import MODEL_DIR
 from ml.common import PROCESSED, REPORTS, ROOT, load_config
-from ml.train import cross_validate, grouped_splits
+from ml.training.train import cross_validate, grouped_splits
 
 IMAGES = ROOT / "docs" / "images"
 
@@ -65,9 +65,9 @@ def main() -> None:
     metadata = json.loads((MODEL_DIR / "metadata.json").read_text(encoding="utf-8"))
     path = PROCESSED / "train.parquet"
     if hashlib.sha256(path.read_bytes()).hexdigest() != metadata["data_sha256"]:
-        sys.exit("the model was not trained on the current data: run `python -m ml.train`")
+        sys.exit("the model was not trained on the current data: run `python -m ml.training.train`")
     if metadata["algorithm"] != "naive_bayes" or metadata["calibration"]:
-        sys.exit("update ml.confusion for the newly selected model")
+        sys.exit("update ml.evaluation.confusion for the newly selected model")
     train = pd.read_parquet(path)
     X = train[metadata["tags"]].to_numpy(dtype="int8")
     y = train["condition"].to_numpy(dtype=object).astype(str)
