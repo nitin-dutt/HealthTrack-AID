@@ -34,8 +34,8 @@ def separating_symptoms(
 
     def spread(tag: str) -> float:
         values = [shares[c.id].get(tag, 0.0) for c in conditions]
-        mean = sum(w * v for w, v in zip(weights, values)) / total
-        return sum(w * (v - mean) ** 2 for w, v in zip(weights, values)) / total
+        mean = sum(w * v for w, v in zip(weights, values, strict=True)) / total
+        return sum(w * (v - mean) ** 2 for w, v in zip(weights, values, strict=True)) / total
 
     return sorted(candidates, key=lambda tag: (-spread(tag), tag))[:limit]
 

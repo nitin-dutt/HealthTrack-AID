@@ -31,7 +31,9 @@ def main() -> None:
 
     matched = [r for r in results if r[1]]
     by_condition = {c: [r[3] for r in results if r[0] == c] for c in sorted(set(LABELS.values()))}
-    share = lambda values: sum(values) / len(values) if values else 0.0
+    def share(values):
+        return sum(values) / len(values) if values else 0.0
+
     lines = [
         "# Outside check", "",
         "Sentences from `gretelai/symptom_to_diagnosis` (Apache 2.0) for the "
