@@ -12,6 +12,8 @@ You need Python 3.11. The trained model is in the repository, so there is nothin
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+pip install -r requirements-hf.txt
+python -m ml.fetch_embedder     # one-time download of a 90 MB language model
 uvicorn app.main:app
 ```
 
@@ -23,6 +25,8 @@ Or run it with Docker:
 docker build -t healthtrack .
 docker run -p 8000:8000 healthtrack
 ```
+
+A small local Hugging Face model (`all-MiniLM-L6-v2`) guesses symptoms from wording the alias list does not know. Guesses are labelled on screen, the patient checks them before they are used, and clauses with "no" or "not" are never guessed. The app also runs without it: skip the two extra commands, or set `HEALTHTRACK_HF=0`. For a 590 MB image instead of 2.3 GB, build with `--build-arg HF=0`.
 
 ## What it does
 
@@ -122,7 +126,7 @@ Naive Bayes did best here and is also the simplest and smallest. Extra calibrati
 
 Macro F1 is 0.935 and calibration error is 0.007. The evaluation fails if scores cross set thresholds ([evaluation](reports/evaluation.md)).
 
-I also checked the model on 573 sentences I did not write. The right condition was in the top three 52% of the time ([report](reports/external_check.md)). I never used this data to make a choice.
+I also checked the model on 573 sentences I did not write. The right condition was in the top three 52% of the time with the alias list alone, and 74% with Hugging Face matching, if every guess is accepted ([report](reports/external_check.md)). The matching threshold was set on separate phrases ([tuning](reports/semantic_tuning.md)), never on these sentences. About 1 guess in 9 named the wrong symptom on those phrases.
 
 ## Key decisions
 
@@ -135,7 +139,7 @@ I also checked the model on 573 sentences I did not write. The right condition w
 |---|---|
 | Server-rendered pages, little JavaScript | Simple and testable |
 | No database | A printout serves the patient, and no health data is held |
-| Alias list for free text instead of a language model | Predictable and testable, and the patient confirms each match |
+| Alias list first, then an embedding model for what it misses | Exact matches stay predictable, and the patient confirms every guess |
 | Ask for more symptoms instead of requiring a minimum | The app must accept one symptom, and a third helps a lot |
 | Generated rows only where data is missing | Keeps the share of dataset rows as high as possible |
 

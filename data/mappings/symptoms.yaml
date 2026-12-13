@@ -1,7 +1,7 @@
 # The single symptom vocabulary. Order here is the model's feature order.
 - tag: fever
   label: "Fever"
-  aliases: ["high temperature", "feeling feverish", "bukhar", "feverish", "have temperature", "having temperature", "got temperature", "running temperature", "cold and fever", "fever and cold"]
+  aliases: ["high temperature", "feeling feverish", "bukhar", "feverish", "have temperature", "having temperature", "got temperature", "running temperature", "cold and fever", "fever and cold", "burning up"]
   urgent: false
 - tag: chills
   label: "Chills"
@@ -169,7 +169,7 @@
   urgent: false
 - tag: breathlessness
   label: "Breathlessness"
-  aliases: ["shortness of breath", "difficulty breathing", "cannot breathe", "breathless", "unable to breathe", "not able to breathe"]
+  aliases: ["shortness of breath", "difficulty breathing", "cannot breathe", "breathless", "unable to breathe", "not able to breathe", "struggling to breathe", "struggling to get air"]
   urgent: true
 - tag: wheezing
   label: "Wheezing"

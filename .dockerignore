@@ -1,5 +1,6 @@
 **
 !requirements.txt
+!requirements-hf.txt
 !app/**
 !data/mappings/**
 !models/**

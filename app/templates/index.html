@@ -12,6 +12,7 @@
   <strong>Check your symptoms before continuing</strong>
   {% if found.detected %}
   <p>Found in your description: {{ found.detected|map(attribute="label")|join(", ") }}. Remove anything that is wrong.</p>
+  {% if found.guessed %}<p><strong>Guessed from your wording, please check:</strong> {{ found.guessed|map(attribute="label")|join(", ") }}.</p>{% endif %}
   {% else %}
   <p>We found no further symptoms in your description.</p>
   {% endif %}

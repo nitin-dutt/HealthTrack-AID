@@ -29,6 +29,7 @@ class Tag(BaseModel):
 class ExtractResponse(BaseModel):
     detected: list[Tag]
     negated: list[Tag]
+    guessed: list[Tag] = Field(default_factory=list)  # also listed in `detected`
 
 
 class ConditionScore(BaseModel):

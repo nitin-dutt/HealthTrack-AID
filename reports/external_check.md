@@ -1,15 +1,18 @@
 # Outside check
 
-Sentences from `gretelai/symptom_to_diagnosis` (Apache 2.0) for the 12 conditions we share. We did not write them, and they may be machine-generated. Nothing was tuned on this data.
+Sentences from `gretelai/symptom_to_diagnosis` (Apache 2.0) for the 12 conditions we share, 573 in all. We did not write them, and they may be machine-generated. Nothing was tuned on this data.
 
-| Measure | Value |
-|---|---|
-| Sentences | 573 |
-| With at least one symptom recognised | 89.4% |
-| Symptoms recognised per sentence (mean) | 2.69 |
-| Top-1, all sentences | 31.8% |
-| Top-3, all sentences (unrecognised counts as a miss) | 52.0% |
-| Top-3, recognised sentences only | 58.2% |
+The Hugging Face column assumes the patient accepts every guess.
+
+| Measure | Alias list | With Hugging Face matching |
+|---|---|---|
+| With at least one symptom recognised | 89.4% | 99.5% |
+| Symptoms recognised per sentence (mean) | 2.69 | 4.16 |
+| Top-1, all sentences | 31.8% | 47.1% |
+| Top-3, all sentences (unrecognised counts as a miss) | 52.0% | 74.3% |
+| Top-3, recognised sentences only | 58.2% | 74.7% |
+
+## Top-3 by condition (alias list)
 
 | Condition | Sentences | Top-3 |
 |---|---|---|
