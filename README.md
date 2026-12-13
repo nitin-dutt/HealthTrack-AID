@@ -31,12 +31,14 @@ People often reach a doctor unsure how to describe what they feel. HealthTrack l
 ### 2. Predictions
 - Three conditions out of 30, chosen to include illnesses common in India, each with a confidence score and the symptoms that support it.
 - With little to go on, the result is marked low confidence and offers one-tap follow-up symptoms.
+- Each condition also lists up to five symptoms common with it that you didn't mention, to tap if you have them.
 - If nothing can be predicted, it shows "Unable to predict conditions at this time" with a hint.
 
 ### 3. Safety
+- A cough or fever lasting two weeks or more adds advice to see a doctor and ask about a TB test, following the [National TB Elimination Programme](https://tbcindia.mohfw.gov.in/wp-content/uploads/2023/05/NTEPTrainingModules1to4.pdf).
 - Emergency symptoms such as chest pain, coughing up blood, seizure or slurred speech bring up a warning to see a doctor.
 - Words about self-harm show the Tele-MANAS helpline (14416).
-- These are fixed rules that work even when the model cannot.
+- These are fixed rules. The emergency and self-harm warnings work even when the model cannot.
 
 ### 4. Summary and ease of use
 - "Print or save this page" gives a one-page summary with symptoms, duration and severity.
@@ -47,9 +49,9 @@ People often reach a doctor unsure how to describe what they feel. HealthTrack l
 
 1. Open http://127.0.0.1:8000.
 2. Pick your symptoms, search for them, or describe how you feel in your own words.
-3. If you like, say since when you are suffering and how bad it is, then press **Show results**.
+3. If you like, say how long you have had it and how bad it is, then press **Show results**.
 4. If you typed in your own words, check the symptoms it found, then press **Yes, show results**.
-5. Read the three possible conditions. Tap a suggested symptom to narrow them down.
+5. Read the three possible conditions. Tap any symptom you also have, to narrow them down.
 6. Press **Print or save this page** and take the summary to your doctor.
 
 ## Example
@@ -104,7 +106,7 @@ HealthTrack-AID/
 │   ├── routes/              pages and JSON API
 │   ├── services/            prediction, symptom tagging, text matching, safety
 │   └── templates/, static/  pages, styles, scripts, fonts
-├── ml/                      download, clean, generate, split, eda, train, evaluate
+├── ml/                      download, clean, generate, split, eda, train, evaluate, confusion
 ├── config/                  pipeline settings and pinned data sources
 ├── data/mappings/           symptom wordings, column mapping, conditions
 ├── models/                  trained model and its metadata
@@ -203,6 +205,22 @@ MRR (mean reciprocal rank) shows how high the right condition is ranked. Log los
 
 Results on generated conditions are weaker when only two symptoms are given. The evaluation fails if scores cross set thresholds ([evaluation](reports/evaluation.md)).
 
+### Where the model gets confused
+
+Out-of-fold predictions from cross-validation on the training data, with only two symptoms per case. Each row is a true condition, and each column is the condition ranked first.
+
+![Confusion matrix with two symptoms: most mistakes are between conditions that share symptoms](docs/images/confusion-two-symptoms.svg)
+
+| True condition | Ranked first instead | Share of its rows |
+|---|---|---|
+| Scabies | Fungal skin infection | 46% |
+| Common cold | Ear infection | 30% |
+| Osteoarthritis | Sprain or strain | 28% |
+| Food poisoning | Gastroenteritis | 28% |
+| Common cold | Sinusitis | 25% |
+
+The mistakes are mostly between conditions that look alike: two itchy skin conditions, two stomach illnesses, two joint problems, and several nose, ear and throat illnesses that sinusitis tends to absorb. Malaria is hard from two symptoms, ranked first only 28% of the time. With all symptoms, the right condition is ranked first far more often (93.5% against 64.6%), which is why the app asks for more ([confusion analysis](reports/confusion.md)).
+
 ### Before and after Hugging Face matching
 
 ![Outside check before and after Hugging Face matching: top three rises from 52% to 74%](docs/images/hugging-face.png)
@@ -233,6 +251,7 @@ Cleaning maps 377 columns to about 100 symptoms, removes duplicates after the ma
 pip install -r requirements-ml.txt
 python -m ml.download && python -m ml.clean && python -m ml.generate && python -m ml.split
 python -m ml.train && python -m ml.evaluate && python -m ml.external_check
+python -m ml.confusion
 ```
 
 ## Monitoring
@@ -283,7 +302,7 @@ The counts are held in memory and never include what a patient typed.
 - Inputs are validated and length-limited, and page output is escaped. There is no login, since there are no accounts or records.
 - Test scores show how well the model learned this data, not medical accuracy.
 - About 37% of rows are generated, and results on them are weaker with two symptoms. With two symptoms, malaria is often missed.
-- The model ignores age, sex, duration and how common an illness is, so it can rank a rare illness high. Fever with cough is an example.
+- The model ignores age, sex, duration and how common an illness is, so it can rank a rare illness high. Fever with cough is an example. The training data has no age or sex columns, and duration is only used by the TB advice rule.
 - Text matching can guess the wrong symptom, and it only understands simple negation.
 - Urgent and self-harm warnings come from a fixed list of phrases, so other wording can slip past.
 
@@ -291,7 +310,7 @@ The counts are held in memory and never include what a patient typed.
 
 - Clinically reviewed data, with age and sex as inputs.
 - Realistic condition frequencies, so common illnesses rank higher.
-- Wider everyday wording, including Indian languages.
+- Regional language and multilingual input.
 - Automated browser tests for the in-page behaviour.
 
 ## AI usage
