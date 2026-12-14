@@ -1,11 +1,13 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 Severity = Literal["mild", "moderate", "severe"]
 
 
 class PredictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     symptoms: list[str] = Field(default_factory=list, max_length=200)
     duration_days: int | None = Field(default=None, ge=0, le=365)
     severity: Severity | None = None
@@ -18,6 +20,8 @@ class FormInput(PredictRequest):
 
 
 class ExtractRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: str = Field(default="", max_length=1000)
 
 
