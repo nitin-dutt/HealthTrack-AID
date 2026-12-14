@@ -24,6 +24,9 @@ TB_ADVICE = (
     "Please see a doctor and ask about a TB test."
 )
 INVALID_REQUEST = "The request is not valid"
+INVALID_FORM = (
+    "Please check the duration (0 to 365 days) and keep the description under 1000 characters."
+)
 RETRY_HINT = "Your symptoms are kept. Please try again."
 DISCLAIMER = (
     "This is an educational prototype, not a diagnosis. "

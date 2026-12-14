@@ -236,3 +236,18 @@ def test_each_condition_offers_common_symptoms_not_yet_mentioned(client):
 def test_denied_symptoms_are_not_offered_back(client):
     page = client.post("/predict", data={"symptoms": "cough", "description": "no fever"}).text
     assert "Also common with this" in page and 'value="fever"' not in page
+
+
+@pytest.mark.parametrize(("path", "body"), [
+    ("/api/v1/predict", {"symptoms": ["fever"], "symptom": "cough"}),
+    ("/api/v1/extract", {"text": "fever", "extra": 1}),
+])
+def test_api_rejects_unknown_fields(client, path, body):
+    response = client.post(path, json=body)
+    assert response.status_code == 422
+    assert response.json()["code"] == "invalid_input"
+
+
+def test_favicon_is_linked_and_served(client):
+    assert 'href="/static/favicon.svg"' in client.get("/").text
+    assert client.get("/static/favicon.svg").status_code == 200

@@ -1,0 +1,74 @@
+@startuml
+' Source of architecture.png. Render: https://www.plantuml.com/plantuml (or plantuml.jar -tpng)
+skinparam dpi 180
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1F2933
+skinparam ArrowColor #52606D
+skinparam ArrowFontSize 12
+skinparam roundCorner 8
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #1F6F8B
+}
+skinparam package {
+  BackgroundColor #F5F7FA
+  BorderColor #9AA5B1
+  FontStyle bold
+}
+skinparam database {
+  BackgroundColor #EEF6EE
+  BorderColor #3F7D4E
+}
+
+title HealthTrack architecture
+
+package "Browser" as BROWSER {
+  [HTML pages\npicker.js, confirm.js] as UI
+}
+
+package "FastAPI application" as APP {
+  package "Web layer" as WEB {
+    [Routes\npages and /api/v1] as ROUTES
+    [Pydantic schemas] as SCHEMA
+  }
+  package "Service layer" as SERVICE {
+    [Text matching\nrules + MiniLM] as MATCH
+    [Prediction service] as SVC
+    [Safety warnings] as SAFE
+  }
+  package "Model layer" as ML {
+    [Model store\nSHA-256 check] as STORE
+  }
+}
+
+database "symptoms.yaml" as YAML
+database "model.joblib\nmetadata.json" as MODEL
+
+package "Offline ML pipeline" as PIPE {
+  database "Public dataset\n+ WHO, NHS lists" as RAW
+  [clean + generate] as PREP
+  [split] as SPLIT
+  [train + calibrate] as TRAIN
+  [evaluate] as EVAL
+}
+
+UI -down-> ROUTES : form POST / JSON
+ROUTES -left-> SCHEMA : validates
+ROUTES -down-> SVC
+SVC -down-> MATCH
+SVC -down-> SAFE
+SVC -down-> STORE
+MATCH -down-> YAML : reads
+STORE -down-> MODEL : loads once
+
+RAW -right-> PREP
+PREP -right-> SPLIT
+SPLIT -right-> TRAIN
+TRAIN -right-> EVAL
+TRAIN -up-> MODEL : saves
+@enduml

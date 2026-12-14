@@ -6,7 +6,7 @@ A web app where a patient enters symptoms and gets three possible conditions wit
 
 > This is an educational prototype, not a diagnostic tool.
 
-**Contents:** [Run it](#run-it) · [Requirements](#requirements-and-proof) · [Data](#data) · [Model](#model) · [Results](#results) · [Decisions and limits](#key-decisions-and-limitations) · [AI usage](#ai-usage)
+**Contents:** [Run it](#run-it) · [Architecture](#architecture) · [Requirements](#requirements-and-proof) · [Validation](#validation-and-security) · [Data](#data) · [Model](#model) · [Results](#results) · [Decisions and limits](#key-decisions-and-limitations) · [AI usage](#ai-usage)
 
 ## Run it
 
@@ -38,17 +38,33 @@ docker run -p 8000:8000 healthtrack
 
 </details>
 
-**Tests:** `pip install -r requirements-dev.txt`, then `pytest` (536 tests). GitHub Actions runs lint and the tests on every push, then builds the Docker image and sends it a test request.
+**Tests:** `pip install -r requirements-dev.txt`, then `pytest` (539 tests). GitHub Actions runs lint and the tests on every push, then builds the Docker image and sends it a test request.
+
+## Architecture
+
+![Architecture: the offline pipeline builds the model file; the FastAPI app validates symptoms, predicts and returns three conditions.](docs/images/architecture.png)
+
+The numbers 1 to 4 mark where each requirement below is handled. More detail is in [docs/architecture.md](docs/architecture.md).
 
 ## Requirements and proof
 
 | # | Requirement | Try this | You see | Test |
 |---|---|---|---|---|
-| 1 | **Must:** form with validation | Press **Show results** with nothing chosen | "Please enter at least one symptom" | `test_empty_submission_shows_required_message` |
+| 1 | **Must:** form with validation | Press **Show results** with nothing chosen | "Please enter at least one symptom" | `test_empty_submission_shows_required_message`, `test_api_empty_symptoms_returns_required_message` |
 | 2 | **Must:** model predicts from a dataset | Choose **Fever** and **Chills** | Conditions with confidence scores | `test_api_predict_returns_conditions_with_confidence` |
 | 3 | **Should:** results page with save | Same as above, then **Print or save this page** | Three conditions, and a one-page summary | `test_results_show_at_least_three_conditions`, `test_results_page_has_print_button` |
 | 4 | **Should:** handle "no prediction" | Type `asdf qwerty` in your own words | "Unable to predict conditions at this time" | `test_unrecognised_text_shows_required_message`, `test_model_failure_shows_required_message` |
 | 5 | **Could:** documented README | This page | Run steps, model overview, examples | |
+
+**The thinking behind each**
+
+| # | Choice | Why |
+|---|---|---|
+| 1 | Checked in the browser and again on the server, with **Show results** left clickable | The message appears at once, the API cannot be used to skip it, and a greyed-out button would not say what is missing |
+| 2 | Models judged with only two symptoms per case | With every symptom they nearly tied, and patients mention only a few |
+| 3 | Three conditions, low confidence flagged, saved by printing | A doctor can be handed a page, and no health data has to be stored |
+| 4 | The same message for unmatched words and a failed model, each with its own hint | The patient learns what to do next, keeps their selection and still sees urgent warnings |
+| 5 | One command, `python run.py` | A reviewer can run it without following setup steps |
 
 **1. Validation**
 
@@ -74,6 +90,20 @@ POST /api/v1/predict   {"symptoms": ["fever", "chills"]}
 ![Error banner: Unable to predict conditions at this time, with a hint](docs/images/error-unable.png)
 
 **Beyond the brief:** free text with negation ("no fever"), a local Hugging Face model for everyday wording, follow-up symptoms, urgent-care and self-harm warnings, TB-test advice for a long cough or fever, and health endpoints. See [features](docs/features.md) and [architecture](docs/architecture.md).
+
+## Validation and security
+
+**Server-side validation** backs up every check in the browser, because anyone can call the API directly.
+
+| Input | What happens | Test |
+|---|---|---|
+| No symptoms | "Please enter at least one symptom" | `test_api_empty_symptoms_returns_required_message` |
+| Wrong type, unknown field, bad duration or severity, over 200 symptoms or 1,000 characters | Refused with status 422; the API names the field | `test_api_rejects_unknown_fields`, `test_invalid_duration_is_rejected_cleanly` |
+| Unknown symptom names | Ignored; if none are left, "Unable to predict conditions at this time" | |
+| Extra punctuation or symbols in free text (`fever!!! @@@ cough###`) | Tolerated: Fever and Cough are still found, and the patient confirms them | |
+| HTML or script in free text | Shown as plain text, never run | `test_description_and_input_are_escaped` |
+
+Free text is only used to find symptoms and to repeat the patient's words on their own page. Nothing a patient types is stored, logged or sent to another service. There is no login or rate limiting, as this is a local prototype.
 
 ## Data
 
@@ -153,7 +183,6 @@ The weakest case on the test set is malaria with two symptoms: it is in the top 
 | Decision | Reason |
 |---|---|
 | Server-rendered pages with a JSON API beside them | Simple and testable, and another frontend can use the API |
-| No database | A printout serves the patient, and no health data is held |
 | Ask for more symptoms instead of requiring a minimum | The app must accept one symptom, and a third helps a lot |
 | Alias list first, then an embedding model | Exact matches stay predictable, and the patient confirms every guess |
 | Urgent warnings are fixed rules | They never depend on a model score |
@@ -167,8 +196,6 @@ The weakest case on the test set is malaria with two symptoms: it is in the top 
 - Warnings and text matching rely on known phrases and simple negation, so some wording slips past.
 
 **Next:** clinically reviewed data with age and sex, realistic condition frequencies, and regional language and multilingual input.
-
-Nothing a patient types is stored, logged or sent to another service. Inputs are validated and length-limited, and page output is escaped.
 
 ## AI usage
 

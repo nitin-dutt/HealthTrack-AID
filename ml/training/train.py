@@ -105,10 +105,10 @@ def cross_validate(estimator, X, y, groups, splits, method: str | None, config: 
     return metrics, probabilities, short_input
 
 
-def select(results: list[dict], tolerance: float) -> dict:
+def select(results: list[dict], tolerance: float, ece_tolerance: float) -> dict:
     """Best top-3 with two symptoms, then full top-3, macro F1, calibration error, then the simplest."""
     pool = results
-    for key, sign, margin in (("top3_two_symptoms", 1, tolerance), ("top3_accuracy", 1, tolerance), ("macro_f1", 1, tolerance), ("ece", -1, 0.005)):
+    for key, sign, margin in (("top3_two_symptoms", 1, tolerance), ("top3_accuracy", 1, tolerance), ("macro_f1", 1, tolerance), ("ece", -1, ece_tolerance)):
         best = max(sign * r[key] for r in pool)
         pool = [r for r in pool if best - sign * r[key] <= margin]
     return min(pool, key=lambda r: r["order"])
@@ -143,7 +143,7 @@ def main() -> None:
         results += tried
         best_per_model.append(max(tried, key=lambda r: (r["top3_two_symptoms"], r["top3_accuracy"], -r["ece"])))
 
-    winner = select(best_per_model, config["tie_tolerance"])
+    winner = select(best_per_model, config["tie_tolerance"], config["calibration_tie_tolerance"])
     _, estimator, _ = candidates(config["seed"])[winner["order"]]
     estimator.set_params(**winner["params"])
 
