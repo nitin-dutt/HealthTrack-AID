@@ -12,11 +12,6 @@ from app.templating import templates
 
 router = APIRouter()
 
-INVALID_INPUT = (
-    "Please check the duration (0 to 365 days) and keep the description under 1000 characters."
-)
-
-
 def posted_form(
     symptoms: list[str] = Form(default=[]),
     description: str = Form(default=""),
@@ -42,7 +37,7 @@ def _validate(request: Request, raw: dict):
         return FormInput(**raw), None
     except ValidationError:
         kept = FormInput(symptoms=raw["symptoms"][:200])
-        return None, _form_page(request, 422, form=kept, error=INVALID_INPUT)
+        return None, _form_page(request, 422, form=kept, error=messages.INVALID_FORM)
 
 
 def _error_page(request: Request, form: FormInput, exc: prediction.PredictionError, urgent, crisis):
